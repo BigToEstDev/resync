@@ -1,0 +1,34 @@
+---
+/**
+ * The home page - empty for now: the name and what the app is, the panel of the downloads (the anchor `#download` of
+ * the top bar) - a placeholder until the first release.
+ */
+import Logo from '../components/brand/Logo.astro';
+import Placeholder from '../components/sections/Placeholder.astro';
+import Card from '../components/ui/Card.astro';
+import Container from '../components/ui/Container.astro';
+import T from '../i18n/T.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout>
+  <Container class="flex flex-col items-center gap-6 pt-16 text-center sm:pt-24">
+    <Logo class="[&_svg]:size-20" />
+    <h1 class="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
+      <T k="home.title" />
+    </h1>
+    <p class="max-w-xl text-lg text-pretty text-muted-foreground">
+      <T k="site.description" />
+    </p>
+  </Container>
+  <Container class="pt-16">
+    <Placeholder />
+  </Container>
+  <section id="download" class="pt-16">
+    <Container>
+      <Card class="text-center text-muted-foreground">
+        <T k="home.download" />
+      </Card>
+    </Container>
+  </section>
+</BaseLayout>

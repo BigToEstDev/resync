@@ -1,0 +1,50 @@
+{
+  "site": {
+    "description": "Free and open-source folder sync for Windows, macOS and Linux."
+  },
+  "a11y": {
+    "skip": "Skip to content"
+  },
+  "home": {
+    "title": "Folder sync, made simple",
+    "download": "Downloads appear here with the first release."
+  },
+  "placeholder": {
+    "title": "Coming soon",
+    "text": "This page is being made."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "There is no such page. It may have moved.",
+    "home": "To the home page"
+  },
+  "nav": {
+    "label": "Main",
+    "home": "{app} - home",
+    "menu": "Menu",
+    "close": "Close",
+    "github": "GitHub",
+    "download": "Download",
+    "screenshots": "Screenshots",
+    "releases": "Releases",
+    "donate": "Donate"
+  },
+  "footer": {
+    "label": "Footer",
+    "privacy": "Privacy policy",
+    "source": "Source code"
+  },
+  "locale": {
+    "label": "Language"
+  },
+  "theme": {
+    "label": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "lightbox": {
+    "previous": "Previous",
+    "next": "Next"
+  }
+}

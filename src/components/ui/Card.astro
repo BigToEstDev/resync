@@ -1,0 +1,36 @@
+---
+/**
+ * A panel on the backdrop: the container color a little transparent, a hairline border, the large shape of the app.
+ * `interactive` - lifts on hover. `padded={false}` - no inner padding (for a visual that fills the card).
+ * Other attributes go to the element (`id` for an anchor, `data-reveal`, `style`).
+ */
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = Omit<HTMLAttributes<'section'>, 'class'> & {
+  as?: 'section' | 'div' | 'article' | 'li';
+  interactive?: boolean;
+  padded?: boolean;
+  class?: string;
+};
+
+const {
+  as: Tag = 'div',
+  interactive = false,
+  padded = true,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<Tag
+  class:list={[
+    'rounded-lg border border-border bg-card/80 shadow-sm backdrop-blur-sm',
+    padded && 'p-6 sm:p-8',
+    interactive &&
+      'transition-[translate,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg',
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</Tag>

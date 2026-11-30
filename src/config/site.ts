@@ -1,0 +1,13 @@
+/** The facts of the site - one place, not in the markup. Addresses - from the environment (.env.example). */
+import { PUBLIC_GITHUB_APP_URL } from 'astro:env/client';
+import { APP_NAME } from './brand';
+
+export const SITE = {
+  /** The name of the app - a brand, not translated (./brand.ts). */
+  name: APP_NAME,
+  /** The public repository of the app. */
+  githubAppUrl: PUBLIC_GITHUB_APP_URL,
+  /** Where bugs are reported - the issues of the app repository. */
+  issuesUrl: `${PUBLIC_GITHUB_APP_URL}/issues`,
+  license: 'GPL-3.0',
+} as const;

@@ -1,0 +1,52 @@
+---
+/**
+ * An icon in a circle - the mark of a card, a heading, a step of a diagram. Colors - tokens by `tone`; `solid` - a
+ * full fill of the tone (stands out on any background), else a soft tint.
+ */
+import { Icon } from 'astro-icon/components';
+
+export type IconTone = 'primary' | 'secondary' | 'neutral' | 'destructive' | 'success';
+
+interface Props {
+  icon: string;
+  tone?: IconTone;
+  solid?: boolean;
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+}
+
+const { icon, tone = 'primary', solid = false, size = 'md', class: className } = Astro.props;
+
+const SOFT: Record<IconTone, string> = {
+  primary: 'bg-primary/12 text-link',
+  secondary: 'bg-accent text-accent-foreground',
+  neutral: 'bg-foreground/8 text-muted-foreground',
+  destructive: 'bg-destructive/12 text-destructive',
+  success: 'bg-success/15 text-success',
+};
+
+const SOLID: Record<IconTone, string> = {
+  primary: 'bg-primary text-primary-foreground',
+  secondary: 'bg-secondary text-secondary-foreground',
+  neutral: 'bg-muted-foreground text-background',
+  destructive: 'bg-destructive text-background',
+  success: 'bg-success text-background',
+};
+
+const SIZES = {
+  sm: { box: 'size-8', icon: 'size-4' },
+  md: { box: 'size-11', icon: 'size-6' },
+  lg: { box: 'size-14', icon: 'size-7' },
+} as const;
+---
+
+<span
+  class:list={[
+    'inline-flex shrink-0 items-center justify-center rounded-full',
+    solid ? ['shadow-md', SOLID[tone]] : SOFT[tone],
+    SIZES[size].box,
+    className,
+  ]}
+>
+  <Icon name={icon} class={SIZES[size].icon} aria-hidden="true" />
+</span>

@@ -1,0 +1,33 @@
+---
+/**
+ * The logo: the app icon (resync-app: src-tauri/icons/icon.svg - the same shapes): a teal plate, an orange folder,
+ * cream sync arrows. Colors - the brand tokens. With `withName` - the name of the app beside it.
+ */
+import { SITE } from '../../config/site';
+
+interface Props {
+  withName?: boolean;
+  class?: string;
+}
+
+const { withName = false, class: className } = Astro.props;
+---
+
+<span class:list={['inline-flex items-center gap-2', className]}>
+  <svg viewBox="100 100 824 824" class="size-8 shrink-0" aria-hidden="true">
+    <rect class="fill-brand-teal" x="100" y="100" width="824" height="824" rx="185"></rect>
+    <rect class="fill-brand-orange" x="232" y="262" width="235.2" height="160" rx="36"></rect>
+    <rect class="fill-brand-orange" x="232" y="342" width="560" height="420" rx="45"></rect>
+    <g class="fill-brand-cream stroke-brand-cream" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M405.1 512.1 A118 118 0 0 1 618.9 512.1" fill="none" stroke-width="46"></path>
+      <polygon points="648.1,574.7 671.1,487.8 566.8,536.4" stroke-width="11.5"></polygon>
+      <path d="M618.9 611.9 A118 118 0 0 1 405.1 611.9" fill="none" stroke-width="46"></path>
+      <polygon points="375.9,549.3 352.9,636.2 457.2,587.6" stroke-width="11.5"></polygon>
+    </g>
+  </svg>
+  {withName && (
+    <span class="text-lg font-semibold tracking-tight" translate="no">
+      {SITE.name}
+    </span>
+  )}
+</span>

@@ -1,0 +1,22 @@
+---
+/** A page of the navigation that is not made yet: its heading - the label and icon of its route - and the placeholder. */
+import { navItem } from '../../config/nav';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../ui/Container.astro';
+import PageHeader from './PageHeader.astro';
+import Placeholder from './Placeholder.astro';
+
+interface Props {
+  /** The route of the page - `ROUTES.*`. */
+  route: string;
+}
+
+const { label, icon } = navItem(Astro.props.route);
+---
+
+<BaseLayout title={label}>
+  <Container class="flex flex-col gap-12 pt-12 sm:pt-16">
+    <PageHeader title={label} icon={icon} />
+    <Placeholder />
+  </Container>
+</BaseLayout>

@@ -1,0 +1,30 @@
+---
+/**
+ * The backdrop of every page: the background color and two soft glows of the brand in opposite corners - orange
+ * (primary) top right, teal (secondary) bottom left - and a few faint outline shapes. Decoration only: fixed behind
+ * the content, takes no input.
+ */
+---
+
+<div class="backdrop pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+  <div class="absolute top-[10%] left-[calc(92%-5rem)] size-20 rotate-12 rounded-2xl border border-foreground/8"></div>
+  <div class="absolute top-[calc(88%-4rem)] left-[8%] size-16 rounded-full border border-foreground/8"></div>
+  <div class="absolute top-[calc(22%-0.75rem)] left-[calc(18%-0.75rem)] size-6 rounded-full border border-foreground/8"></div>
+</div>
+
+<style>
+  .backdrop {
+    background:
+      radial-gradient(
+        circle 90vmin at 105% -2%,
+        color-mix(in oklab, var(--color-primary) 18%, transparent),
+        transparent
+      ),
+      radial-gradient(
+        circle 90vmin at -5% 102%,
+        color-mix(in oklab, var(--color-secondary) 22%, transparent),
+        transparent
+      ),
+      var(--color-background);
+  }
+</style>

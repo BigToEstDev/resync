@@ -7,8 +7,8 @@
   },
   "home": {
     "hero": {
-      "title": "Two folders. No surprises.",
-      "text": "{app} shows what will be copied, replaced and deleted before a single file moves. Then it syncs — one way or both.",
+      "title": "Sync your data in one click",
+      "text": "Keep your backups up to date.",
       "source": "Source",
       "destination": "Destination",
       "soon": "The first release is on its way",

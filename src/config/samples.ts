@@ -40,8 +40,8 @@ export const DIFF_TREE: readonly SampleRow[] = [
   { name: 'blurry.jpg', kind: 'deleted' },
 ];
 
-/** The file of the sample of a conflict (two-way sync). */
-export const CONFLICT_FILE = 'budget.xlsx';
+/** The files of the samples of the modes: one way - a new file, both ways - a conflict. */
+export const MODE_SAMPLES = { oneWay: 'photo.jpg', twoWay: 'budget.xlsx' } as const;
 
 /** The file of the sample of where a deleted file goes. */
 export const SAFETY_FILE = 'report.pdf';

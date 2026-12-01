@@ -93,6 +93,7 @@
         "title": "Both ways",
         "text": "Changes on either side reach the other. {app} remembers the last sync, so it knows what was deleted — and asks you when a file changed on both sides."
       },
+      "copied": "Will be copied to the destination",
       "conflict": "Changed on both sides — you choose the version"
     },
     "safety": {

@@ -1,0 +1,112 @@
+---
+/**
+ * The first screen. On top - a small panel of the downloads: every download of every release, the last version and
+ * the way to all releases (GitHub at build time); no release yet - «on its way». Then the name of the idea, one
+ * line, «Download» (to the panel below) and GitHub. On the right - the picture: the two folders of a pair and the
+ * flow between them, each file marked with what will happen to it.
+ */
+import { Icon } from 'astro-icon/components';
+import { GITHUB, ICONS, ROUTES } from '../../config/nav';
+import { HERO_DESTINATION, HERO_SOURCE } from '../../config/samples';
+import { formatPlural } from '../../i18n/format';
+import Localized from '../../i18n/Localized.astro';
+import T from '../../i18n/T.astro';
+import type { Releases } from '../../lib/releases/releases';
+import Button from '../ui/Button.astro';
+import Container from '../ui/Container.astro';
+import FileRow from './visuals/FileRow.astro';
+import FlowLine from './visuals/Flow.astro';
+import FolderPane from './visuals/FolderPane.astro';
+
+interface Props {
+  releases: Releases;
+}
+
+const { latest, downloads } = Astro.props.releases;
+---
+
+<section class="pt-10 sm:pt-16">
+  <Container class="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-10">
+    <div class="flex flex-col items-start gap-7" data-reveal>
+      {latest ? (
+        <a
+          href={ROUTES.releases}
+          class="group inline-flex items-center gap-3 rounded-full border border-border bg-card/80 py-1 pr-3 pl-1 text-sm shadow-sm backdrop-blur-sm transition-colors hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-primary px-2.5 py-1 font-semibold text-primary-foreground">
+            <Icon name={ICONS.download} class="size-4" aria-hidden="true" />
+            <Localized format={(locale) => formatPlural(locale, 'home.downloads', downloads)} />
+          </span>
+          <span class="font-mono text-muted-foreground" translate="no">
+            v{latest.version}
+          </span>
+          <span class="inline-flex items-center gap-0.5 font-medium text-link">
+            <T k="home.hero.allReleases" />
+            <Icon
+              name="material-symbols:arrow-forward-rounded"
+              class="size-4 transition-transform group-hover:translate-x-0.5"
+              aria-hidden="true"
+            />
+          </span>
+        </a>
+      ) : (
+        <span class="inline-flex items-center gap-2.5 rounded-full border border-border bg-card/80 px-3.5 py-1.5 text-sm text-muted-foreground shadow-sm backdrop-blur-sm">
+          <span class="pulse size-2 rounded-full bg-primary"></span>
+          <T k="home.hero.soon" />
+        </span>
+      )}
+
+      <h1 class="text-4xl leading-[1.05] font-bold tracking-tight text-balance sm:text-6xl">
+        <T k="home.hero.title" />
+      </h1>
+      <p class="max-w-xl text-lg text-pretty text-muted-foreground">
+        <T k="home.hero.text" />
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <Button href={ROUTES.download} icon={ICONS.download}>
+          <T k="nav.download" />
+        </Button>
+        <Button href={GITHUB.href} icon={GITHUB.icon} variant="outlined" external>
+          <T k={GITHUB.label} />
+        </Button>
+      </div>
+    </div>
+
+    <div
+      class="relative flex flex-col items-stretch sm:flex-row sm:items-center"
+      data-reveal="scale"
+      style="--reveal-delay: 150ms"
+      aria-hidden="true"
+    >
+      <FolderPane side="source" label="home.hero.source" class="flex-1">
+        {HERO_SOURCE.map((row) => (
+          <FileRow row={row} />
+        ))}
+      </FolderPane>
+      <FlowLine responsive />
+      <FolderPane side="destination" label="home.hero.destination" class="flex-1 sm:translate-y-6">
+        {HERO_DESTINATION.map((row) => (
+          <FileRow row={row} />
+        ))}
+      </FolderPane>
+    </div>
+  </Container>
+</section>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .pulse {
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%,
+      100% {
+        box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-primary) 50%, transparent);
+      }
+      50% {
+        box-shadow: 0 0 0 6px color-mix(in oklab, var(--color-primary) 0%, transparent);
+      }
+    }
+  }
+</style>

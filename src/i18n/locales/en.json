@@ -6,8 +6,245 @@
     "skip": "Skip to content"
   },
   "home": {
-    "title": "Folder sync, made simple",
-    "download": "Downloads appear here with the first release."
+    "hero": {
+      "title": "Sync your data in one click",
+      "text": "Keep your backups up to date.",
+      "source": "Source",
+      "destination": "Destination",
+      "soon": "The first release is on its way",
+      "allReleases": "All releases"
+    },
+    "downloads": {
+      "one": "{n} download",
+      "few": "{n} downloads",
+      "many": "{n} downloads",
+      "other": "{n} downloads"
+    },
+    "principles": {
+      "label": "The principles",
+      "offline": {
+        "title": "Offline",
+        "text": "No internet needed. Your files never leave your computer."
+      },
+      "free": {
+        "title": "Free",
+        "text": "No paid tiers, no trials, no ads."
+      },
+      "account": {
+        "title": "No sign-up",
+        "text": "No account, no email. Install and sync."
+      },
+      "note": "No cloud, no servers, no telemetry."
+    },
+    "how": {
+      "eyebrow": "How it works",
+      "title": "Look first, then sync",
+      "text": "Four steps — and the third one is yours.",
+      "scan": {
+        "title": "Scan",
+        "text": "Reads both folders."
+      },
+      "compare": {
+        "title": "Compare",
+        "text": "Matches every file on both sides."
+      },
+      "review": {
+        "title": "Review",
+        "text": "You see what will change and leave out what you want."
+      },
+      "sync": {
+        "title": "Sync",
+        "text": "Only what you agreed to — with progress and a stop button."
+      }
+    },
+    "diff": {
+      "eyebrow": "Differences",
+      "title": "Nothing happens blindly",
+      "text": "Before the sync — a tree of what will change on each side.",
+      "mockLabel": "The differences of a profile, an example",
+      "seeAll": {
+        "title": "Every change in sight",
+        "text": "Copied, replaced, deleted — each in its own color."
+      },
+      "exclude": {
+        "title": "Leave out with a tick",
+        "text": "Tick a file or a folder — it stays as it is."
+      },
+      "filter": {
+        "title": "Out for good",
+        "text": "Add a node to the filter right from the tree — no sync will touch it."
+      },
+      "status": {
+        "add": "Will be copied",
+        "update": "Will be replaced",
+        "delete": "To the trash",
+        "excluded": "Left out"
+      },
+      "counters": "Copied: 2 · replaced: 1 · deleted: 1"
+    },
+    "modes": {
+      "eyebrow": "Modes",
+      "title": "One way or both ways",
+      "oneWay": {
+        "title": "One way",
+        "text": "The destination becomes a copy of the source: new files are copied, changed ones replaced, extra ones removed."
+      },
+      "twoWay": {
+        "title": "Both ways",
+        "text": "Changes on either side reach the other. {app} remembers the last sync, so it knows what was deleted — and asks you when a file changed on both sides."
+      },
+      "copied": "Will be copied to the destination",
+      "conflict": "Changed on both sides — you choose the version"
+    },
+    "safety": {
+      "eyebrow": "Safety",
+      "title": "A deleted file is not a lost file",
+      "text": "You choose where the deleted and the replaced files go.",
+      "choice": "Where the deleted and the replaced files go",
+      "trash": {
+        "title": "To the trash",
+        "text": "Restored from the trash of the system.",
+        "result": "in the trash — restore it any time"
+      },
+      "versions": {
+        "title": "To a versions folder",
+        "text": "Old versions are kept in a folder of the profile.",
+        "result": "kept in the versions folder"
+      },
+      "permanent": {
+        "title": "Permanently",
+        "text": "When you are sure.",
+        "result": "deleted for good — no way back"
+      },
+      "warning": {
+        "title": "Most of the folder will be deleted",
+        "text": "A sync that deletes or replaces most of the files of a folder asks you first."
+      },
+      "check": {
+        "title": "Checked before the run",
+        "text": "A missing folder or a wrong path is shown on the card — the sync does not start."
+      }
+    },
+    "features": {
+      "eyebrow": "Features",
+      "title": "Everything at hand",
+      "profiles": {
+        "title": "Profiles",
+        "text": "A pair of folders with its direction and options — run again in one click."
+      },
+      "presets": {
+        "title": "Presets",
+        "text": "Sets of profiles — «Work», «Home» — switched in one click."
+      },
+      "filters": {
+        "title": "Filters",
+        "text": "Folders, files and name masks — for every sync or for one profile."
+      },
+      "themes": {
+        "title": "Light and dark",
+        "text": "As in the system, or as you choose."
+      },
+      "languages": {
+        "title": "English and Russian",
+        "text": "The language of the interface — in the settings."
+      },
+      "sample": {
+        "photos": "Photos",
+        "docs": "Documents",
+        "projects": "Projects",
+        "work": "Work",
+        "home": "Home"
+      }
+    },
+    "download": {
+      "eyebrow": "Download",
+      "title": "Get {app}",
+      "text": "For Windows, macOS and Linux. Free.",
+      "soon": "Soon",
+      "untested": "Not tested yet",
+      "sha": "SHA-256",
+      "copySha": "Copy SHA-256",
+      "noRelease": "There is no release yet — the installers will appear here with the first one.",
+      "warning": {
+        "title": "A warning on install is normal",
+        "text": "The installers are not signed yet: a signature costs money every year. The system warns once — here is how to go on.",
+        "windows": "«More info» → «Run anyway».",
+        "macos": "System Settings → Privacy & Security → «Open Anyway».",
+        "linux": "Allow the AppImage to run: Properties → «Executable», or chmod +x.",
+        "donate": "Help pay for the signature"
+      }
+    },
+    "openSource": {
+      "eyebrow": "Open source",
+      "title": "The code is open",
+      "text": "Every line of {app} is public on GitHub. Nothing hidden — anyone can see how it works.",
+      "repoText": "The whole app — from the sync core to the interface.",
+      "repo": "Open on GitHub",
+      "issues": {
+        "title": "Found a bug?",
+        "text": "Tell us in the issues of the repository."
+      },
+      "security": {
+        "title": "Found a vulnerability?",
+        "text": "Report it privately on GitHub, not in a public issue."
+      },
+      "license": {
+        "text": "Free software. Provided as is, without any warranty."
+      }
+    },
+    "support": {
+      "title": "Free — and staying free",
+      "text": "{app} has no ads and no paid version. Donations pay for signing the installers and for the time it takes to make it better.",
+      "action": "Support the project"
+    }
+  },
+  "donate": {
+    "title": "Support {app}",
+    "text": "{app} is free: no ads, no subscriptions, no paid features — and it will stay that way. If it saves you time, support the development: it keeps the project alive and growing.",
+    "action": "Support on Boosty",
+    "payment": "Payment on Boosty — Visa, Mastercard and «Mir» cards. Only Boosty sees your card details, we never get them.",
+    "goals": {
+      "title": "Where donations go",
+      "windows": {
+        "title": "Signing for Windows",
+        "text": "A certificate, so Windows stops warning on install."
+      },
+      "macos": {
+        "title": "Signing for macOS",
+        "text": "An Apple developer account to sign and notarize the app."
+      },
+      "time": {
+        "title": "Time",
+        "text": "New features, fixes and support of the app."
+      }
+    },
+    "free": {
+      "eyebrow": "Without money",
+      "title": "You can help without money too",
+      "text": "The project grows when people know about it and use it.",
+      "star": {
+        "title": "A star on GitHub",
+        "text": "A couple of seconds — and others find the project more easily."
+      },
+      "share": {
+        "title": "Tell others",
+        "text": "Friends, colleagues, a blog or social media — so the app reaches those who need it."
+      },
+      "issues": {
+        "title": "A bug or an idea",
+        "text": "A clear issue on GitHub helps make {app} better.",
+        "action": "Open the issues"
+      }
+    },
+    "thanks": "Thank you for your support!"
+  },
+  "screenshots": {
+    "desktop": {
+      "sync-profile": "A profile and its differences — what will be copied, replaced and deleted",
+      "filters": "The filter of a profile — folders, files and masks",
+      "settings-sync-options": "Sync options — comparison, the mass deletion warning, deleted files",
+      "settings-about": "About — free under GPL-3.0"
+    }
   },
   "placeholder": {
     "title": "Coming soon",

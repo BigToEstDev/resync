@@ -1,0 +1,98 @@
+---
+/**
+ * A platform of the download block: its logo and name («not tested yet» - when the app is not tested on it), then
+ * its installers - a row each: the type, the size and the download; SHA-256 (when GitHub gives it) folded under the
+ * row, with copy. No installer - the tile «soon».
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { Icon } from 'astro-icon/components';
+import { ICONS } from '../../config/nav';
+import type { Platform } from '../../config/platforms';
+import { formatSize } from '../../i18n/format';
+import Localized from '../../i18n/Localized.astro';
+import T from '../../i18n/T.astro';
+import type { ReleaseFile } from '../../lib/releases/releases';
+import Chip from '../ui/Chip.astro';
+import CopyButton from '../ui/CopyButton.astro';
+
+/** Other attributes go to the tile (`data-reveal`, `style`). */
+type Props = Omit<HTMLAttributes<'li'>, 'class'> & {
+  platform: Platform;
+  files: readonly ReleaseFile[];
+  class?: string;
+};
+
+const { platform, files, class: className, ...rest } = Astro.props;
+const ready = files.length > 0;
+---
+
+<li
+  class:list={[
+    'flex flex-col gap-5 rounded-lg border border-border bg-card/80 p-5 shadow-sm backdrop-blur-sm',
+    className,
+  ]}
+  {...rest}
+>
+  <div class="flex items-center gap-3">
+    <span class="inline-flex size-12 shrink-0 items-center justify-center rounded-md bg-foreground text-background">
+      <Icon name={platform.icon} class="size-6" aria-hidden="true" />
+    </span>
+    <span class="flex flex-col items-start gap-1">
+      <span class="text-lg font-semibold" translate="no">
+        {platform.name}
+      </span>
+      {!platform.tested && (
+        <Chip tone="warning" class="py-0.5">
+          <T k="home.download.untested" />
+        </Chip>
+      )}
+    </span>
+  </div>
+
+  {ready ? (
+    <ul class="flex flex-col gap-2">
+      {files.map((file) => (
+        <li class="overflow-hidden rounded-md border border-border bg-background/60">
+          <a
+            href={file.url}
+            download
+            class="group flex items-center gap-3 px-3 py-2.5 transition-colors hover:bg-primary/8 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+          >
+            <span class="font-mono text-sm font-semibold" translate="no">
+              {file.type}
+            </span>
+            <span class="flex-1 text-xs text-muted-foreground">
+              <Localized format={(locale) => formatSize(locale, file.size)} />
+            </span>
+            <span class="inline-flex size-8 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform group-hover:scale-110">
+              <Icon name={ICONS.download} class="size-4" aria-hidden="true" />
+            </span>
+          </a>
+          {file.sha256 && (
+            <details class="group/sha border-t border-border">
+              <summary class="flex cursor-pointer list-none items-center gap-1 px-3 py-1.5 text-xs text-muted-foreground select-none hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+                <T k="home.download.sha" />
+                <Icon
+                  name="material-symbols:expand-more-rounded"
+                  class="size-4 transition-transform group-open/sha:rotate-180"
+                  aria-hidden="true"
+                />
+              </summary>
+              <div class="flex items-center gap-2 px-3 pb-2">
+                <code class="min-w-0 flex-1 font-mono text-[0.6875rem] break-all text-muted-foreground">
+                  {file.sha256}
+                </code>
+                <CopyButton text={file.sha256} label="home.download.copySha" />
+              </div>
+            </details>
+          )}
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <span class="mt-auto inline-flex items-center gap-2 rounded-md border border-dashed border-border px-3 py-2.5 text-sm text-muted-foreground">
+      <Icon name="material-symbols:schedule-outline-rounded" class="size-5" aria-hidden="true" />
+      <T k="home.download.soon" />
+    </span>
+  )}
+</li>

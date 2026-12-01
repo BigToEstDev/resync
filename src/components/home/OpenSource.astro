@@ -1,0 +1,138 @@
+---
+/**
+ * Open source (`#github`): on the left - the card of the repository on the dark of the brand: its path, what it
+ * holds, what the app is made with, the way to it; on the right - three cards of the same height: where bugs go
+ * (the issues), where vulnerabilities go (private reporting) and the license, «as is, without warranty».
+ */
+import { Icon } from 'astro-icon/components';
+import { GITHUB, ICONS } from '../../config/nav';
+import { SITE, STACK } from '../../config/site';
+import type { MessageKey } from '../../i18n/locales';
+import T from '../../i18n/T.astro';
+import Section from '../sections/Section.astro';
+import Button from '../ui/Button.astro';
+import { linkAttrs } from '../ui/link';
+
+const repoPath = new URL(SITE.githubAppUrl).pathname.replace(/^\/+/, '');
+
+/** The card of the right column - the content centered: the cards stretch to the height of the repository. */
+const CARD =
+  'flex items-center gap-4 rounded-lg border border-border bg-card/80 p-5 shadow-sm backdrop-blur-sm';
+
+interface Link {
+  href: string;
+  icon: string;
+  title: MessageKey;
+  text: MessageKey;
+}
+
+/** Where to write - out of the site, to the repository of the app. */
+const LINKS: readonly Link[] = [
+  {
+    href: SITE.issuesUrl,
+    icon: 'material-symbols:bug-report-outline-rounded',
+    title: 'home.openSource.issues.title',
+    text: 'home.openSource.issues.text',
+  },
+  {
+    href: SITE.securityUrl,
+    icon: 'material-symbols:shield-lock-outline-rounded',
+    title: 'home.openSource.security.title',
+    text: 'home.openSource.security.text',
+  },
+];
+---
+
+<Section
+  id="github"
+  eyebrow="home.openSource.eyebrow"
+  title="home.openSource.title"
+  text="home.openSource.text"
+>
+  <div class="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+    <div
+      class="relative flex flex-col gap-6 overflow-hidden rounded-lg border border-border bg-brand-dark p-6 text-brand-white shadow-lg sm:p-8"
+      data-reveal
+    >
+      <Icon
+        name={GITHUB.icon}
+        class="absolute -right-6 -bottom-8 size-44 text-brand-white/5"
+        aria-hidden="true"
+      />
+      <div class="flex items-center gap-3">
+        <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-md bg-brand-white/10">
+          <Icon name={GITHUB.icon} class="size-6" aria-hidden="true" />
+        </span>
+        <span class="min-w-0 font-mono text-lg font-semibold break-all" translate="no">
+          {repoPath}
+        </span>
+      </div>
+      <p class="text-pretty text-brand-white/75">
+        <T k="home.openSource.repoText" />
+      </p>
+      <ul class="flex flex-wrap gap-2">
+        {STACK.map(({ name, icon }) => (
+          <li
+            class="inline-flex items-center gap-1.5 rounded-full border border-brand-white/15 bg-brand-white/5 px-3 py-1 text-xs font-medium"
+            translate="no"
+          >
+            <Icon name={icon} class="size-3.5" aria-hidden="true" />
+            {name}
+          </li>
+        ))}
+      </ul>
+      <Button href={GITHUB.href} icon={GITHUB.icon} external class="relative mt-auto self-start">
+        <T k="home.openSource.repo" />
+      </Button>
+    </div>
+
+    <ul class="flex flex-col gap-4">
+      {LINKS.map(({ href, icon, title, text }, i) => (
+        <li class="flex flex-1" data-reveal style={`--reveal-delay: ${(i + 1) * 100}ms`}>
+          <a
+            href={href}
+            {...linkAttrs(true)}
+            class:list={[
+              CARD,
+              'group flex-1 transition-colors hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+            ]}
+          >
+            <Icon name={icon} class="size-6 shrink-0 text-link" aria-hidden="true" />
+            <span class="flex flex-1 flex-col gap-1">
+              <span class="font-semibold">
+                <T k={title} />
+              </span>
+              <span class="text-sm text-muted-foreground">
+                <T k={text} />
+              </span>
+            </span>
+            <Icon
+              name={ICONS.external}
+              class="size-5 shrink-0 text-muted-foreground transition-colors group-hover:text-link"
+              aria-hidden="true"
+            />
+          </a>
+        </li>
+      ))}
+      <li
+        class:list={[CARD, 'flex-1']}
+        data-reveal
+        style={`--reveal-delay: ${(LINKS.length + 1) * 100}ms`}
+      >
+        <Icon
+          name="material-symbols:license-outline-rounded"
+          class="size-6 shrink-0 text-link"
+          aria-hidden="true"
+        />
+        <span class="flex flex-col gap-1">
+          <span class="font-mono font-semibold" translate="no">
+            {SITE.license}
+          </span>
+          <span class="text-sm text-muted-foreground">
+            <T k="home.openSource.license.text" />
+          </span>
+        </span>
+      </li>
+    </ul>
+  </div>
+</Section>

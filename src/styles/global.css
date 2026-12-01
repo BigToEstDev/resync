@@ -43,6 +43,14 @@
   --color-link: light-dark(var(--color-brand-teal), var(--color-brand-orange));
   --color-border: light-dark(#e6d9c4, #1e3a4a);
   --color-ring: var(--color-brand-orange);
+  /* The dimming under a modal (the lightbox, the drawer) - the dark of the brand in both themes */
+  --color-scrim: var(--color-brand-dark);
+
+  /* The differences - the same marks as the diff of the app (src/index.css: --diff-*) */
+  --color-diff-added: var(--color-success);
+  --color-diff-deleted: var(--color-destructive);
+  --color-diff-modified: light-dark(#b7791f, #e0a526);
+  --color-diff-conflict: light-dark(#7c3aed, #a78bfa);
 
   /* The shapes of the app (src/index.css: --radius 0.625rem, the sections 0.75rem) */
   --radius-sm: 0.375rem;
@@ -100,5 +108,47 @@
 
   .js [data-reveal='scale']:not(.is-revealed) {
     transform: scale(0.96);
+  }
+}
+
+/* The text of the Markdown documents (LegalDocument) */
+@layer components {
+  .doc {
+    @apply leading-relaxed text-card-foreground;
+
+    & h2 {
+      @apply mt-8 mb-3 text-xl font-semibold tracking-tight first:mt-0;
+    }
+
+    & h3 {
+      @apply mt-6 mb-2 text-lg font-semibold;
+    }
+
+    & p,
+    & ul,
+    & ol {
+      @apply mb-4 text-muted-foreground;
+    }
+
+    & ul {
+      @apply list-disc pl-6 marker:text-primary;
+    }
+
+    & ol {
+      @apply list-decimal pl-6;
+    }
+
+    & li + li {
+      @apply mt-1.5;
+    }
+
+    & a {
+      @apply text-link underline underline-offset-2 hover:no-underline;
+    }
+
+    /* The date of the edition - the first line */
+    & > div > p:first-child {
+      @apply text-sm;
+    }
   }
 }

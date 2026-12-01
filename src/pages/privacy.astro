@@ -1,6 +1,14 @@
 ---
-import EmptyPage from '../components/sections/EmptyPage.astro';
-import { ROUTES } from '../config/nav';
+/** The privacy policy - the Markdown of each language (src/content/legal), the heading of its route. */
+import LegalDocument from '../components/sections/LegalDocument.astro';
+import { navItem, ROUTES } from '../config/nav';
+import * as en from '../content/legal/privacy.en.md';
+import * as ru from '../content/legal/privacy.ru.md';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const { label, icon } = navItem(ROUTES.privacy);
 ---
 
-<EmptyPage route={ROUTES.privacy} />
+<BaseLayout title={label}>
+  <LegalDocument title={label} icon={icon} docs={{ en, ru }} />
+</BaseLayout>

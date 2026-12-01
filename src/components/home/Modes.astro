@@ -1,0 +1,117 @@
+---
+/**
+ * The modes of a sync - two cards side by side, each with its picture on a dotted field: the two folders and the
+ * flow between them - one way (orange, to the destination) or both ways (and back - teal); under them - a pill of
+ * a sample file: one way - a new file copied to the destination, both ways - a conflict, the visitor chooses.
+ */
+import { Icon } from 'astro-icon/components';
+import { MODE_SAMPLES, type DiffKind } from '../../config/samples';
+import type { MessageKey } from '../../i18n/locales';
+import T from '../../i18n/T.astro';
+import Section from '../sections/Section.astro';
+import { DIFF_LOOK, FILE_ICON, FOLDER_ICON } from './visuals/diff-look';
+import FlowLine from './visuals/Flow.astro';
+
+interface Mode {
+  title: MessageKey;
+  text: MessageKey;
+  both: boolean;
+  /** The pill of a sample file: its kind and what happens to it. */
+  sample: { file: string; kind: DiffKind; label: MessageKey };
+}
+
+const MODES: readonly Mode[] = [
+  {
+    title: 'home.modes.oneWay.title',
+    text: 'home.modes.oneWay.text',
+    both: false,
+    sample: { file: MODE_SAMPLES.oneWay, kind: 'added', label: 'home.modes.copied' },
+  },
+  {
+    title: 'home.modes.twoWay.title',
+    text: 'home.modes.twoWay.text',
+    both: true,
+    sample: { file: MODE_SAMPLES.twoWay, kind: 'conflict', label: 'home.modes.conflict' },
+  },
+];
+
+const FOLDERS: readonly { label: MessageKey; tone: string }[] = [
+  { label: 'home.hero.source', tone: 'bg-primary text-primary-foreground' },
+  { label: 'home.hero.destination', tone: 'bg-secondary text-secondary-foreground' },
+];
+---
+
+<Section eyebrow="home.modes.eyebrow" title="home.modes.title">
+  <ul class="grid gap-6 md:grid-cols-2">
+    {MODES.map(({ title, text, both, sample }, i) => (
+      <li
+        class="flex flex-col overflow-hidden rounded-lg border border-border bg-card/80 shadow-sm backdrop-blur-sm"
+        data-reveal
+        style={`--reveal-delay: ${i * 120}ms`}
+      >
+        <div
+          class="dots flex flex-col items-center gap-5 border-b border-border px-6 py-8"
+          aria-hidden="true"
+        >
+          <div class="flex items-center gap-2">
+            {FOLDERS.map(({ label, tone }, j) => (
+              <>
+                {j === 1 && <FlowLine both={both} />}
+                <span class="flex flex-col items-center gap-2">
+                  <span
+                    class:list={[
+                      'inline-flex size-14 items-center justify-center rounded-lg shadow-md',
+                      tone,
+                    ]}
+                  >
+                    <Icon name={FOLDER_ICON} class="size-7" />
+                  </span>
+                  <span class="text-xs font-medium text-muted-foreground">
+                    <T k={label} />
+                  </span>
+                </span>
+              </>
+            ))}
+          </div>
+          <span
+            class:list={[
+              'inline-flex max-w-full items-center gap-2 rounded-full border px-3 py-1 text-xs',
+              DIFF_LOOK[sample.kind].row,
+              DIFF_LOOK[sample.kind].border,
+            ]}
+          >
+            <Icon name={FILE_ICON} class="size-4 shrink-0 text-muted-foreground" />
+            <span class="font-mono" translate="no">
+              {sample.file}
+            </span>
+            <Icon
+              name={DIFF_LOOK[sample.kind].icon}
+              class:list={['size-4 shrink-0', DIFF_LOOK[sample.kind].text]}
+            />
+            <span class:list={['truncate font-medium', DIFF_LOOK[sample.kind].text]}>
+              <T k={sample.label} />
+            </span>
+          </span>
+        </div>
+        <div class="flex flex-col gap-2 p-6 sm:p-8">
+          <h3 class="text-xl font-semibold">
+            <T k={title} />
+          </h3>
+          <p class="text-pretty text-muted-foreground">
+            <T k={text} />
+          </p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  .dots {
+    background-image: radial-gradient(
+      color-mix(in oklab, var(--color-foreground) 12%, transparent) 1px,
+      transparent 1px
+    );
+    background-size: 14px 14px;
+  }
+</style>

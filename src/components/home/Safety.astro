@@ -1,0 +1,70 @@
+---
+/**
+ * Safety: on the left - where a deleted or replaced file goes, the choice of the app to try (./DeletionChoice);
+ * on the right - the two guards: the warning before a sync that deletes most of a folder (in the color of
+ * deletion) and the check before the run (in the color of success).
+ */
+import { Icon } from 'astro-icon/components';
+import type { MessageKey } from '../../i18n/locales';
+import T from '../../i18n/T.astro';
+import Section from '../sections/Section.astro';
+import DeletionChoice from './DeletionChoice.astro';
+
+interface Guard {
+  icon: string;
+  title: MessageKey;
+  text: MessageKey;
+  look: string;
+  iconLook: string;
+}
+
+const GUARDS: readonly Guard[] = [
+  {
+    icon: 'material-symbols:warning-outline-rounded',
+    title: 'home.safety.warning.title',
+    text: 'home.safety.warning.text',
+    look: 'border-diff-deleted/35 bg-diff-deleted/8',
+    iconLook: 'bg-diff-deleted text-background',
+  },
+  {
+    icon: 'material-symbols:task-alt-rounded',
+    title: 'home.safety.check.title',
+    text: 'home.safety.check.text',
+    look: 'border-success/35 bg-success/8',
+    iconLook: 'bg-success text-background',
+  },
+];
+---
+
+<Section eyebrow="home.safety.eyebrow" title="home.safety.title" text="home.safety.text">
+  <div class="grid gap-6 lg:grid-cols-2">
+    <DeletionChoice />
+
+    <ul class="flex flex-col gap-6">
+      {GUARDS.map(({ icon, title, text, look, iconLook }, i) => (
+        <li
+          class:list={['flex flex-1 gap-4 rounded-lg border p-6 backdrop-blur-sm', look]}
+          data-reveal
+          style={`--reveal-delay: ${(i + 1) * 120}ms`}
+        >
+          <span
+            class:list={[
+              'inline-flex size-11 shrink-0 items-center justify-center rounded-md shadow-sm',
+              iconLook,
+            ]}
+          >
+            <Icon name={icon} class="size-6" aria-hidden="true" />
+          </span>
+          <span class="flex flex-col gap-1">
+            <span class="text-lg font-semibold">
+              <T k={title} />
+            </span>
+            <span class="text-pretty text-muted-foreground">
+              <T k={text} />
+            </span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>

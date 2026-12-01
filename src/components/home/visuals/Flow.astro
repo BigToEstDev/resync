@@ -1,0 +1,60 @@
+---
+/**
+ * The flow between the two folders of a pair: a dashed track with the dashes running the way the files go and a
+ * chevron at its end - orange from the source; with `both` - a second, teal track back. Horizontal; `vertical` -
+ * across (between panes stacked one above the other). The dashes run only when motion is welcome. Decoration only.
+ */
+import { Icon } from 'astro-icon/components';
+
+interface Props {
+  both?: boolean;
+  /** Below `sm` - vertical (the panes are stacked there), from `sm` - horizontal. */
+  responsive?: boolean;
+  class?: string;
+}
+
+const { both = false, responsive = false, class: className } = Astro.props;
+---
+
+<div
+  class:list={[
+    'flow flex shrink-0 flex-col justify-center gap-2',
+    responsive ? 'max-sm:mx-auto max-sm:h-16 max-sm:w-14 max-sm:rotate-90 sm:w-16' : 'w-16',
+    className,
+  ]}
+  aria-hidden="true"
+>
+  <div class="flex items-center text-primary">
+    <span class="track h-0.5 flex-1"></span>
+    <Icon name="material-symbols:chevron-right-rounded" class="-ml-1.5 size-5 shrink-0" />
+  </div>
+  {both && (
+    <div class="flex items-center text-secondary">
+      <Icon name="material-symbols:chevron-left-rounded" class="-mr-1.5 size-5 shrink-0" />
+      <span class="track track-back h-0.5 flex-1"></span>
+    </div>
+  )}
+</div>
+
+<style>
+  .track {
+    background-image: repeating-linear-gradient(to right, currentColor 0 6px, transparent 6px 11px);
+    background-size: 11px 100%;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .track {
+      animation: run 0.9s linear infinite;
+    }
+
+    .track-back {
+      animation-direction: reverse;
+    }
+
+    @keyframes run {
+      to {
+        background-position-x: 11px;
+      }
+    }
+  }
+</style>

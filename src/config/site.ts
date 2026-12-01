@@ -9,6 +9,8 @@ export const SITE = {
   githubAppUrl: PUBLIC_GITHUB_APP_URL,
   /** Where bugs are reported - the issues of the app repository. */
   issuesUrl: `${PUBLIC_GITHUB_APP_URL}/issues`,
+  /** Where vulnerabilities are reported - privately (resync-app README: Reporting a vulnerability). */
+  securityUrl: `${PUBLIC_GITHUB_APP_URL}/security/advisories/new`,
   license: 'GPL-3.0',
 } as const;
 

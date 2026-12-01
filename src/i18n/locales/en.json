@@ -183,6 +183,10 @@
         "title": "Found a bug?",
         "text": "Tell us in the issues of the repository."
       },
+      "security": {
+        "title": "Found a vulnerability?",
+        "text": "Report it privately on GitHub, not in a public issue."
+      },
       "license": {
         "text": "Free software. Provided as is, without any warranty."
       }

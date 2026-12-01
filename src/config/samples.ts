@@ -43,5 +43,8 @@ export const DIFF_TREE: readonly SampleRow[] = [
 /** The file of the sample of a conflict (two-way sync). */
 export const CONFLICT_FILE = 'budget.xlsx';
 
+/** The file of the sample of where a deleted file goes. */
+export const SAFETY_FILE = 'report.pdf';
+
 /** The masks of the sample of the filters. */
 export const FILTER_MASKS = ['*.tmp', 'node_modules/', '.git/', 'Thumbs.db'] as const;

@@ -1,0 +1,146 @@
+---
+/**
+ * Where a deleted or replaced file goes - the choice of the app, live: three radio buttons (the trash chosen
+ * first) and under them what happens to a sample file with the chosen one. Only CSS (`:has(:checked)`): works
+ * without scripts, from the keyboard (arrows), the result is read out (`aria-live`).
+ */
+import { Icon } from 'astro-icon/components';
+import { SAFETY_FILE } from '../../config/samples';
+import type { MessageKey } from '../../i18n/locales';
+import T from '../../i18n/T.astro';
+import { FILE_ICON } from './visuals/diff-look';
+
+type DeletionId = 'trash' | 'versions' | 'permanent';
+
+interface Option {
+  id: DeletionId;
+  icon: string;
+  title: MessageKey;
+  text: MessageKey;
+  /** What happens to the sample file. */
+  result: MessageKey;
+  /** The color of the result: kept - success, gone - deletion. */
+  look: string;
+}
+
+const OPTIONS: readonly Option[] = [
+  {
+    id: 'trash',
+    icon: 'material-symbols:delete-outline-rounded',
+    title: 'home.safety.trash.title',
+    text: 'home.safety.trash.text',
+    result: 'home.safety.trash.result',
+    look: 'text-success',
+  },
+  {
+    id: 'versions',
+    icon: 'material-symbols:history-rounded',
+    title: 'home.safety.versions.title',
+    text: 'home.safety.versions.text',
+    result: 'home.safety.versions.result',
+    look: 'text-success',
+  },
+  {
+    id: 'permanent',
+    icon: 'material-symbols:delete-forever-outline-rounded',
+    title: 'home.safety.permanent.title',
+    text: 'home.safety.permanent.text',
+    result: 'home.safety.permanent.result',
+    look: 'text-diff-deleted',
+  },
+];
+
+const DEFAULT: DeletionId = 'trash';
+const NAME = 'home-deletion';
+---
+
+<fieldset
+  class="deletion-choice flex flex-col overflow-hidden rounded-lg border border-border bg-card/80 shadow-sm backdrop-blur-sm"
+  data-reveal
+>
+  <legend class="sr-only">
+    <T k="home.safety.choice" />
+  </legend>
+
+  <div class="flex flex-col gap-2 p-2">
+    {OPTIONS.map(({ id, icon, title, text }) => (
+      <label class="group flex cursor-pointer items-center gap-4 rounded-md border border-transparent p-4 transition-colors hover:bg-foreground/4 has-[:checked]:border-primary/50 has-[:checked]:bg-primary/8 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-ring">
+        <input type="radio" name={NAME} value={id} checked={id === DEFAULT} class="sr-only" />
+        <span
+          class="inline-flex size-5 shrink-0 items-center justify-center rounded-full border-2 border-muted-foreground/50 transition-colors group-has-[:checked]:border-primary"
+          aria-hidden="true"
+        >
+          <span class="size-2.5 scale-0 rounded-full bg-primary transition-transform group-has-[:checked]:scale-100"></span>
+        </span>
+        <Icon
+          name={icon}
+          class="size-6 shrink-0 text-muted-foreground transition-colors group-has-[:checked]:text-link"
+          aria-hidden="true"
+        />
+        <span class="flex flex-col">
+          <span class="font-semibold">
+            <T k={title} />
+          </span>
+          <span class="text-sm text-muted-foreground">
+            <T k={text} />
+          </span>
+        </span>
+      </label>
+    ))}
+  </div>
+
+  <div class="mt-auto border-t border-border bg-muted/40 px-4 py-4 sm:px-6" aria-live="polite">
+    {OPTIONS.map(({ id, icon, result, look }) => (
+      <p class="result hidden flex-wrap items-center gap-2 text-sm" data-option={id}>
+        <span class="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2 py-1">
+          <Icon name={FILE_ICON} class="size-4 text-muted-foreground" aria-hidden="true" />
+          <span class="font-mono text-[0.8125rem]" translate="no">
+            {SAFETY_FILE}
+          </span>
+        </span>
+        <Icon
+          name="material-symbols:arrow-right-alt-rounded"
+          class="arrow size-5 text-muted-foreground"
+          aria-hidden="true"
+        />
+        <span class:list={['inline-flex items-center gap-1.5 font-medium', look]}>
+          <Icon name={icon} class="size-5" aria-hidden="true" />
+          <T k={result} />
+        </span>
+      </p>
+    ))}
+  </div>
+</fieldset>
+
+<style>
+  /* The result of the chosen option only */
+  .deletion-choice:has([value='trash']:checked) [data-option='trash'],
+  .deletion-choice:has([value='versions']:checked) [data-option='versions'],
+  .deletion-choice:has([value='permanent']:checked) [data-option='permanent'] {
+    display: flex;
+  }
+
+  /* The file goes its way anew on every choice */
+  @media (prefers-reduced-motion: no-preference) {
+    .result {
+      animation: arrive 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .result .arrow {
+      animation: nudge 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    @keyframes arrive {
+      from {
+        opacity: 0;
+        transform: translateY(4px);
+      }
+    }
+
+    @keyframes nudge {
+      from {
+        transform: translateX(-6px);
+      }
+    }
+  }
+</style>

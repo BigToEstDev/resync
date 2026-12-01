@@ -99,17 +99,21 @@
       "eyebrow": "Safety",
       "title": "A deleted file is not a lost file",
       "text": "You choose where the deleted and the replaced files go.",
+      "choice": "Where the deleted and the replaced files go",
       "trash": {
         "title": "To the trash",
-        "text": "Restored from the trash of the system."
+        "text": "Restored from the trash of the system.",
+        "result": "in the trash — restore it any time"
       },
       "versions": {
         "title": "To a versions folder",
-        "text": "Old versions are kept in a folder of the profile."
+        "text": "Old versions are kept in a folder of the profile.",
+        "result": "kept in the versions folder"
       },
       "permanent": {
         "title": "Permanently",
-        "text": "When you are sure."
+        "text": "When you are sure.",
+        "result": "deleted for good — no way back"
       },
       "warning": {
         "title": "Most of the folder will be deleted",

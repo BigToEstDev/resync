@@ -11,3 +11,11 @@ export const SITE = {
   issuesUrl: `${PUBLIC_GITHUB_APP_URL}/issues`,
   license: 'GPL-3.0',
 } as const;
+
+/** What the app is made with (resync-app README: Repository layout) - brands, not translated. */
+export const STACK = [
+  { name: 'Rust', icon: 'simple-icons:rust' },
+  { name: 'Tauri', icon: 'simple-icons:tauri' },
+  { name: 'React', icon: 'simple-icons:react' },
+  { name: 'TypeScript', icon: 'simple-icons:typescript' },
+] as const;

@@ -175,17 +175,17 @@
     },
     "openSource": {
       "eyebrow": "Open source",
-      "title": "Every line is open",
-      "text": "The code of {app} is on GitHub — read it, build it yourself, check what it does.",
-      "repo": "Repository",
+      "title": "The code is open",
+      "text": "Every line of {app} is public on GitHub. Nothing hidden — anyone can see how it works.",
+      "repoText": "The whole app — from the sync core to the interface.",
+      "repo": "Open on GitHub",
       "issues": {
         "title": "Found a bug?",
         "text": "Tell us in the issues of the repository."
       },
       "license": {
         "text": "Free software. Provided as is, without any warranty."
-      },
-      "copy": "Copy the command"
+      }
     },
     "support": {
       "title": "Free — and staying free",

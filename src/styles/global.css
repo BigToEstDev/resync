@@ -43,6 +43,8 @@
   --color-link: light-dark(var(--color-brand-teal), var(--color-brand-orange));
   --color-border: light-dark(#e6d9c4, #1e3a4a);
   --color-ring: var(--color-brand-orange);
+  /* The dimming under a modal (the lightbox, the drawer) - the dark of the brand in both themes */
+  --color-scrim: var(--color-brand-dark);
 
   /* The differences - the same marks as the diff of the app (src/index.css: --diff-*) */
   --color-diff-added: var(--color-success);

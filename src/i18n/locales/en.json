@@ -238,6 +238,14 @@
     },
     "thanks": "Thank you for your support!"
   },
+  "screenshots": {
+    "desktop": {
+      "sync-profile": "A profile and its differences — what will be copied, replaced and deleted",
+      "filters": "The filter of a profile — folders, files and masks",
+      "settings-sync-options": "Sync options — comparison, the mass deletion warning, deleted files",
+      "settings-about": "About — free under GPL-3.0"
+    }
+  },
   "placeholder": {
     "title": "Coming soon",
     "text": "This page is being made."

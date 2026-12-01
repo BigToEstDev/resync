@@ -108,3 +108,45 @@
     transform: scale(0.96);
   }
 }
+
+/* The text of the Markdown documents (LegalDocument) */
+@layer components {
+  .doc {
+    @apply leading-relaxed text-card-foreground;
+
+    & h2 {
+      @apply mt-8 mb-3 text-xl font-semibold tracking-tight first:mt-0;
+    }
+
+    & h3 {
+      @apply mt-6 mb-2 text-lg font-semibold;
+    }
+
+    & p,
+    & ul,
+    & ol {
+      @apply mb-4 text-muted-foreground;
+    }
+
+    & ul {
+      @apply list-disc pl-6 marker:text-primary;
+    }
+
+    & ol {
+      @apply list-decimal pl-6;
+    }
+
+    & li + li {
+      @apply mt-1.5;
+    }
+
+    & a {
+      @apply text-link underline underline-offset-2 hover:no-underline;
+    }
+
+    /* The date of the edition - the first line */
+    & > div > p:first-child {
+      @apply text-sm;
+    }
+  }
+}

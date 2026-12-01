@@ -1,0 +1,144 @@
+---
+/**
+ * The features - a bento grid, each card with a small picture of its own: the profiles (large - a list of pairs
+ * with their direction and «run»), the presets (a switch of two sets), the filters (chips of masks), the themes
+ * (a plate half light, half dark), the languages (their own names).
+ */
+import { Icon } from 'astro-icon/components';
+import { FILTER_MASKS } from '../../config/samples';
+import { LOCALES, type MessageKey } from '../../i18n/locales';
+import T from '../../i18n/T.astro';
+import Section from '../sections/Section.astro';
+import Card from '../ui/Card.astro';
+import IconBadge from '../ui/IconBadge.astro';
+import { FOLDER_ICON } from './visuals/diff-look';
+
+const ONE_WAY = 'material-symbols:arrow-right-alt-rounded';
+const TWO_WAY = 'material-symbols:sync-alt-rounded';
+
+const PROFILES: readonly { name: MessageKey; icon: string }[] = [
+  { name: 'home.features.sample.photos', icon: ONE_WAY },
+  { name: 'home.features.sample.docs', icon: TWO_WAY },
+  { name: 'home.features.sample.projects', icon: ONE_WAY },
+];
+
+const PRESETS: readonly MessageKey[] = ['home.features.sample.work', 'home.features.sample.home'];
+---
+
+<Section eyebrow="home.features.eyebrow" title="home.features.title">
+  <div class="grid gap-5 md:grid-cols-3 md:grid-rows-[auto_auto]">
+    <Card class="flex flex-col gap-6 md:row-span-2" interactive data-reveal>
+      <div class="flex flex-col gap-3">
+        <IconBadge icon="material-symbols:folder-copy-outline-rounded" />
+        <h3 class="text-xl font-semibold">
+          <T k="home.features.profiles.title" />
+        </h3>
+        <p class="text-pretty text-muted-foreground">
+          <T k="home.features.profiles.text" />
+        </p>
+      </div>
+      <ul class="mt-auto flex flex-col gap-2" aria-hidden="true">
+        {PROFILES.map(({ name, icon }, i) => (
+          <li
+            class:list={[
+              'flex items-center gap-3 rounded-md border px-3 py-2.5',
+              i === 0 ? 'border-primary/40 bg-primary/8' : 'border-border bg-background/60',
+            ]}
+          >
+            <Icon name={FOLDER_ICON} class="size-5 shrink-0 text-link" />
+            <span class="flex-1 truncate text-sm font-medium">
+              <T k={name} />
+            </span>
+            <Icon name={icon} class="size-5 shrink-0 text-muted-foreground" />
+            <span class="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
+              <Icon name="material-symbols:play-arrow-rounded" class="size-4" />
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Card>
+
+    <Card class="flex flex-col gap-4" interactive data-reveal style="--reveal-delay: 80ms">
+      <div class="flex items-center justify-between gap-3">
+        <IconBadge icon="material-symbols:layers-outline-rounded" tone="secondary" />
+        <span
+          class="inline-flex rounded-full border border-border bg-background/60 p-0.5 text-xs"
+          aria-hidden="true"
+        >
+          {PRESETS.map((name, i) => (
+            <span
+              class:list={[
+                'rounded-full px-2.5 py-1 font-medium',
+                i === 0 ? 'bg-secondary text-secondary-foreground' : 'text-muted-foreground',
+              ]}
+            >
+              <T k={name} />
+            </span>
+          ))}
+        </span>
+      </div>
+      <h3 class="text-lg font-semibold">
+        <T k="home.features.presets.title" />
+      </h3>
+      <p class="text-sm text-pretty text-muted-foreground">
+        <T k="home.features.presets.text" />
+      </p>
+    </Card>
+
+    <Card class="flex flex-col gap-4" interactive data-reveal style="--reveal-delay: 160ms">
+      <IconBadge icon="material-symbols:filter-alt-outline-rounded" tone="secondary" />
+      <h3 class="text-lg font-semibold">
+        <T k="home.features.filters.title" />
+      </h3>
+      <p class="text-sm text-pretty text-muted-foreground">
+        <T k="home.features.filters.text" />
+      </p>
+      <span class="flex flex-wrap gap-1.5" aria-hidden="true">
+        {FILTER_MASKS.map((mask) => (
+          <span
+            class="rounded-sm border border-dashed border-muted-foreground/40 px-2 py-0.5 font-mono text-xs text-muted-foreground"
+            translate="no"
+          >
+            {mask}
+          </span>
+        ))}
+      </span>
+    </Card>
+
+    <Card class="flex items-center gap-5" interactive data-reveal style="--reveal-delay: 240ms">
+      <span
+        class="relative inline-flex size-14 shrink-0 overflow-hidden rounded-full border border-border shadow-sm"
+        aria-hidden="true"
+      >
+        <span class="w-1/2 bg-brand-white"></span>
+        <span class="w-1/2 bg-brand-dark"></span>
+      </span>
+      <div class="flex flex-col gap-1">
+        <h3 class="text-lg font-semibold">
+          <T k="home.features.themes.title" />
+        </h3>
+        <p class="text-sm text-pretty text-muted-foreground">
+          <T k="home.features.themes.text" />
+        </p>
+      </div>
+    </Card>
+
+    <Card class="flex items-center gap-5" interactive data-reveal style="--reveal-delay: 320ms">
+      <span class="flex shrink-0 flex-col gap-1" aria-hidden="true">
+        {LOCALES.map(({ code }) => (
+          <span class="rounded-sm bg-accent px-2 py-0.5 text-center font-mono text-xs font-semibold text-accent-foreground uppercase">
+            {code}
+          </span>
+        ))}
+      </span>
+      <div class="flex flex-col gap-1">
+        <h3 class="text-lg font-semibold">
+          <T k="home.features.languages.title" />
+        </h3>
+        <p class="text-sm text-pretty text-muted-foreground">
+          <T k="home.features.languages.text" />
+        </p>
+      </div>
+    </Card>
+  </div>
+</Section>

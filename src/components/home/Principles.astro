@@ -1,0 +1,65 @@
+---
+/**
+ * The principles - right under the first screen: one wide band split in three - Offline, Free, No sign-up - each a
+ * big word over a crossed-out mark of what is not there (network, money, account); under the band - one line.
+ */
+import { Icon } from 'astro-icon/components';
+import { i18nAttrs, type MessageKey } from '../../i18n/locales';
+import T from '../../i18n/T.astro';
+import Container from '../ui/Container.astro';
+
+interface Principle {
+  icon: string;
+  title: MessageKey;
+  text: MessageKey;
+}
+
+const PRINCIPLES: readonly Principle[] = [
+  {
+    icon: 'material-symbols:wifi-off-rounded',
+    title: 'home.principles.offline.title',
+    text: 'home.principles.offline.text',
+  },
+  {
+    icon: 'material-symbols:money-off-rounded',
+    title: 'home.principles.free.title',
+    text: 'home.principles.free.text',
+  },
+  {
+    icon: 'material-symbols:no-accounts-outline-rounded',
+    title: 'home.principles.account.title',
+    text: 'home.principles.account.text',
+  },
+];
+---
+
+<section class="pt-24 sm:pt-32" {...i18nAttrs({ 'aria-label': 'home.principles.label' })}>
+  <Container class="flex flex-col items-center gap-6">
+    <ul class="grid w-full overflow-hidden rounded-lg border border-border bg-card/80 shadow-sm backdrop-blur-sm sm:grid-cols-3">
+      {PRINCIPLES.map(({ icon, title, text }, i) => (
+        <li
+          class="relative flex flex-col gap-3 border-border p-6 not-first:border-t sm:p-8 sm:not-first:border-t-0 sm:not-first:border-l"
+          data-reveal
+          style={`--reveal-delay: ${i * 100}ms`}
+        >
+          <Icon
+            name={icon}
+            class="absolute top-5 right-5 size-16 text-foreground/6 sm:size-20"
+            aria-hidden="true"
+          />
+          <span class="h-1 w-10 rounded-full bg-primary"></span>
+          <p class="text-3xl font-bold tracking-tight sm:text-4xl">
+            <T k={title} />
+          </p>
+          <p class="text-pretty text-muted-foreground">
+            <T k={text} />
+          </p>
+        </li>
+      ))}
+    </ul>
+    <p class="inline-flex items-center gap-2 text-sm text-muted-foreground" data-reveal>
+      <Icon name="material-symbols:cloud-off-outline-rounded" class="size-5" aria-hidden="true" />
+      <T k="home.principles.note" />
+    </p>
+  </Container>
+</section>

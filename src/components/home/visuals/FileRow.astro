@@ -1,0 +1,44 @@
+---
+/**
+ * A row of a folder in the pictures: the file or folder icon, the name (sample data - not translated) and the mark
+ * of its difference. `deleted` - the name struck through; `excluded` - faded. The status - the slot, optional.
+ */
+import { Icon } from 'astro-icon/components';
+import type { SampleRow } from '../../../config/samples';
+import { DIFF_LOOK, FILE_ICON, FOLDER_ICON } from './diff-look';
+
+interface Props {
+  row: SampleRow;
+  class?: string;
+}
+
+const { row, class: className } = Astro.props;
+const look = DIFF_LOOK[row.kind];
+---
+
+<div
+  class:list={[
+    'flex items-center gap-2 rounded-md px-2.5 py-1.5 text-sm',
+    look.row,
+    row.kind === 'excluded' && 'opacity-60',
+    className,
+  ]}
+  style={row.depth ? `padding-inline-start: ${0.625 + row.depth * 1.25}rem` : undefined}
+>
+  <Icon
+    name={row.folder ? FOLDER_ICON : FILE_ICON}
+    class="size-4 shrink-0 text-muted-foreground"
+    aria-hidden="true"
+  />
+  <span
+    class:list={[
+      'min-w-0 flex-1 truncate font-mono text-[0.8125rem]',
+      row.kind === 'deleted' && 'line-through decoration-diff-deleted/70',
+    ]}
+    translate="no"
+  >
+    {row.name}
+  </span>
+  <slot />
+  <Icon name={look.icon} class:list={['size-4 shrink-0', look.text]} aria-hidden="true" />
+</div>

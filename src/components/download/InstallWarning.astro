@@ -1,0 +1,60 @@
+---
+/**
+ * «A warning on install is normal»: the installers are not signed yet - why, and how to go on in each system; the
+ * way to help pay for the signature (the donations).
+ */
+import { Icon } from 'astro-icon/components';
+import { ROUTES } from '../../config/nav';
+import { PLATFORMS, type PlatformId } from '../../config/platforms';
+import type { MessageKey } from '../../i18n/locales';
+import T from '../../i18n/T.astro';
+import Button from '../ui/Button.astro';
+
+const STEPS: Record<PlatformId, MessageKey> = {
+  windows: 'home.download.warning.windows',
+  macos: 'home.download.warning.macos',
+  linux: 'home.download.warning.linux',
+};
+---
+
+<div
+  class="flex flex-col gap-6 rounded-lg border border-diff-modified/40 bg-diff-modified/8 p-6 backdrop-blur-sm sm:p-8"
+  data-reveal
+>
+  <div class="flex gap-4">
+    <span class="inline-flex size-11 shrink-0 items-center justify-center rounded-md bg-diff-modified text-background shadow-sm">
+      <Icon name="material-symbols:gpp-maybe-outline-rounded" class="size-6" aria-hidden="true" />
+    </span>
+    <div class="flex flex-col gap-1">
+      <h3 class="text-lg font-semibold">
+        <T k="home.download.warning.title" />
+      </h3>
+      <p class="text-pretty text-muted-foreground">
+        <T k="home.download.warning.text" />
+      </p>
+    </div>
+  </div>
+
+  <ul class="grid gap-3 md:grid-cols-3">
+    {PLATFORMS.map(({ id, name, icon }) => (
+      <li class="flex flex-col gap-2 rounded-md border border-border bg-card/80 p-4">
+        <span class="inline-flex items-center gap-2 font-semibold" translate="no">
+          <Icon name={icon} class="size-4" aria-hidden="true" />
+          {name}
+        </span>
+        <span class="text-sm text-pretty text-muted-foreground">
+          <T k={STEPS[id]} />
+        </span>
+      </li>
+    ))}
+  </ul>
+
+  <Button
+    href={ROUTES.donate}
+    variant="accent"
+    icon="material-symbols:coffee-outline-rounded"
+    class="self-start"
+  >
+    <T k="home.download.warning.donate" />
+  </Button>
+</div>

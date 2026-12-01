@@ -1,0 +1,107 @@
+---
+/**
+ * How it works: the four steps of a sync on one rail - like the progress of a sync: numbered stops, the rail
+ * filling as it comes into view. The third stop - the review of the differences - is the one of the visitor: it
+ * stands out.
+ */
+import { Icon } from 'astro-icon/components';
+import type { MessageKey } from '../../i18n/locales';
+import T from '../../i18n/T.astro';
+import Section from '../sections/Section.astro';
+
+interface Stop {
+  icon: string;
+  title: MessageKey;
+  text: MessageKey;
+  /** The step of the visitor - stands out. */
+  yours?: boolean;
+}
+
+const STOPS: readonly Stop[] = [
+  {
+    icon: 'material-symbols:search-rounded',
+    title: 'home.how.scan.title',
+    text: 'home.how.scan.text',
+  },
+  {
+    icon: 'material-symbols:compare-arrows-rounded',
+    title: 'home.how.compare.title',
+    text: 'home.how.compare.text',
+  },
+  {
+    icon: 'material-symbols:account-tree-outline-rounded',
+    title: 'home.how.review.title',
+    text: 'home.how.review.text',
+    yours: true,
+  },
+  {
+    icon: 'material-symbols:sync-rounded',
+    title: 'home.how.sync.title',
+    text: 'home.how.sync.text',
+  },
+];
+---
+
+<Section eyebrow="home.how.eyebrow" title="home.how.title" text="home.how.text">
+  <div class="relative" data-reveal>
+    <!-- The rail: across on wide screens, down the left on narrow ones -->
+    <div
+      class="absolute top-6 bottom-6 left-6 w-1 -translate-x-1/2 overflow-hidden rounded-full bg-border md:top-6 md:right-[12.5%] md:bottom-auto md:left-[12.5%] md:h-1 md:w-auto md:translate-x-0 md:-translate-y-1/2"
+      aria-hidden="true"
+    >
+      <span class="rail-fill block size-full bg-primary"></span>
+    </div>
+
+    <ol class="relative grid gap-8 md:grid-cols-4 md:gap-6">
+      {STOPS.map(({ icon, title, text, yours = false }, i) => (
+        <li class="flex gap-4 md:flex-col md:items-center md:text-center">
+          <span
+            class:list={[
+              'relative inline-flex size-12 shrink-0 items-center justify-center rounded-full border-2 shadow-sm',
+              yours
+                ? 'border-primary bg-primary text-primary-foreground ring-4 ring-primary/20'
+                : 'border-primary bg-background text-link',
+            ]}
+          >
+            <Icon name={icon} class="size-6" aria-hidden="true" />
+            <span
+              class="absolute -top-1 -right-1 inline-flex size-5 items-center justify-center rounded-full bg-foreground text-[0.6875rem] font-bold text-background"
+              aria-hidden="true"
+            >
+              {i + 1}
+            </span>
+          </span>
+          <span class="flex flex-col gap-1 pt-1 md:pt-0">
+            <span class="text-lg font-semibold">
+              <T k={title} />
+            </span>
+            <span class="text-sm text-pretty text-muted-foreground">
+              <T k={text} />
+            </span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Section>
+
+<style>
+  /* The rail fills as a progress bar once the block is in view (reveal.ts) */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .rail-fill {
+      transform-origin: left top;
+      transform: scaleX(0);
+      transition: transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 300ms;
+    }
+
+    @media (width < 48rem) {
+      :global(.js) .rail-fill {
+        transform: scaleY(0);
+      }
+    }
+
+    :global(.js) .is-revealed .rail-fill {
+      transform: none;
+    }
+  }
+</style>

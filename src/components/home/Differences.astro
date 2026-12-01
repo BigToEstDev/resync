@@ -1,0 +1,141 @@
+---
+/**
+ * The differences: on the left - a sample of the tree of the differences of the app (the pair, the counters, the
+ * rows with their ticks and marks, the button of the sync) - a picture, read as one image; on the right - the three
+ * points: every change in sight, a tick leaves out, the filter leaves out for good.
+ */
+import { Icon } from 'astro-icon/components';
+import { DIFF_PAIR, DIFF_TREE, type DiffKind } from '../../config/samples';
+import { i18nAttrs, type MessageKey } from '../../i18n/locales';
+import T from '../../i18n/T.astro';
+import Section from '../sections/Section.astro';
+import IconBadge from '../ui/IconBadge.astro';
+import { DIFF_LOOK } from './visuals/diff-look';
+import FileRow from './visuals/FileRow.astro';
+
+const STATUS: Partial<Record<DiffKind, MessageKey>> = {
+  added: 'home.diff.status.add',
+  modified: 'home.diff.status.update',
+  deleted: 'home.diff.status.delete',
+  excluded: 'home.diff.status.excluded',
+};
+
+interface Point {
+  icon: string;
+  title: MessageKey;
+  text: MessageKey;
+}
+
+const POINTS: readonly Point[] = [
+  {
+    icon: 'material-symbols:visibility-outline-rounded',
+    title: 'home.diff.seeAll.title',
+    text: 'home.diff.seeAll.text',
+  },
+  {
+    icon: 'material-symbols:check-box-outline-rounded',
+    title: 'home.diff.exclude.title',
+    text: 'home.diff.exclude.text',
+  },
+  {
+    icon: 'material-symbols:filter-alt-outline-rounded',
+    title: 'home.diff.filter.title',
+    text: 'home.diff.filter.text',
+  },
+];
+
+/** The counters of the sample - the marks of the kinds that change something. */
+const COUNTED: readonly DiffKind[] = ['added', 'modified', 'deleted'];
+---
+
+<Section eyebrow="home.diff.eyebrow" title="home.diff.title" text="home.diff.text">
+  <div class="grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+    <div
+      class="overflow-hidden rounded-lg border border-border bg-card/90 shadow-lg backdrop-blur-sm"
+      role="img"
+      data-reveal="scale"
+      {...i18nAttrs({ 'aria-label': 'home.diff.mockLabel' })}
+    >
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3">
+        <span class="inline-flex items-center gap-2 font-mono text-sm font-medium" translate="no">
+          {DIFF_PAIR.source}
+          <Icon
+            name="material-symbols:arrow-right-alt-rounded"
+            class="size-5 text-link"
+            aria-hidden="true"
+          />
+          {DIFF_PAIR.destination}
+        </span>
+        <span class="flex gap-1.5">
+          {COUNTED.map((kind) => (
+            <span
+              class:list={[
+                'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold',
+                DIFF_LOOK[kind].row,
+                DIFF_LOOK[kind].text,
+              ]}
+            >
+              <Icon name={DIFF_LOOK[kind].icon} class="size-3.5" aria-hidden="true" />
+              {DIFF_TREE.filter((row) => row.kind === kind).length}
+            </span>
+          ))}
+        </span>
+      </div>
+
+      <div class="flex flex-col gap-1 p-2 sm:p-3">
+        {DIFF_TREE.map((row) => {
+          const status = STATUS[row.kind];
+          return (
+            <div class="flex items-center gap-2">
+              <span
+                class:list={[
+                  'inline-flex size-4 shrink-0 items-center justify-center rounded-sm border',
+                  row.kind === 'excluded'
+                    ? 'border-primary bg-primary text-primary-foreground'
+                    : 'border-muted-foreground/50',
+                ]}
+              >
+                {row.kind === 'excluded' && (
+                  <Icon name="material-symbols:check-rounded" class="size-3.5" />
+                )}
+              </span>
+              <FileRow row={row} class="flex-1">
+                {status && (
+                  <span class:list={['hidden text-xs sm:inline', DIFF_LOOK[row.kind].text]}>
+                    <T k={status} />
+                  </span>
+                )}
+              </FileRow>
+            </div>
+          );
+        })}
+      </div>
+
+      <div class="flex items-center justify-between gap-3 border-t border-border bg-muted/40 px-4 py-3">
+        <span class="text-xs text-muted-foreground">
+          <T k="home.diff.counters" />
+        </span>
+        <span class="inline-flex h-8 items-center gap-1.5 rounded-full bg-primary px-3 text-sm font-medium text-primary-foreground">
+          <Icon name="material-symbols:sync-rounded" class="size-4" />
+          <T k="home.how.sync.title" />
+        </span>
+      </div>
+    </div>
+
+    <ul class="flex flex-col gap-7">
+      {POINTS.map(({ icon, title, text }, i) => (
+        <li class="flex gap-4" data-reveal style={`--reveal-delay: ${i * 100}ms`}>
+          <IconBadge icon={icon} tone="secondary" />
+          <span class="flex flex-col gap-1">
+            <span class="text-lg font-semibold">
+              <T k={title} />
+            </span>
+            <span class="text-pretty text-muted-foreground">
+              <T k={text} />
+            </span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>

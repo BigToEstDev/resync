@@ -1,0 +1,105 @@
+---
+/**
+ * Open source (`#github`): on the left - a terminal with the command that takes the code (`git clone`, with copy)
+ * and the way to the repository; on the right - where bugs go (the issues) and the license, «as is, without
+ * warranty».
+ */
+import { Icon } from 'astro-icon/components';
+import { GITHUB } from '../../config/nav';
+import { SITE } from '../../config/site';
+import T from '../../i18n/T.astro';
+import Section from '../sections/Section.astro';
+import Button from '../ui/Button.astro';
+import CopyButton from '../ui/CopyButton.astro';
+import { linkAttrs } from '../ui/link';
+
+const CLONE = `git clone ${SITE.githubAppUrl}.git`;
+const repoPath = new URL(SITE.githubAppUrl).pathname.replace(/^\/+/, '');
+---
+
+<Section
+  id="github"
+  eyebrow="home.openSource.eyebrow"
+  title="home.openSource.title"
+  text="home.openSource.text"
+>
+  <div class="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
+    <div
+      class="flex flex-col overflow-hidden rounded-lg border border-border bg-brand-dark text-brand-white shadow-lg"
+      data-reveal
+    >
+      <div class="flex items-center gap-2 border-b border-brand-white/10 px-4 py-2.5">
+        <Icon name={GITHUB.icon} class="size-4 opacity-70" aria-hidden="true" />
+        <span class="font-mono text-xs opacity-70" translate="no">
+          {repoPath}
+        </span>
+      </div>
+      <div class="flex items-center gap-3 px-4 py-6 sm:px-6">
+        <span class="font-mono text-sm text-brand-orange" aria-hidden="true">
+          $
+        </span>
+        <code class="min-w-0 flex-1 font-mono text-sm break-all" translate="no">
+          {CLONE}
+        </code>
+        <CopyButton
+          text={CLONE}
+          label="home.openSource.copy"
+          class="text-brand-white/70 hover:bg-brand-white/10 hover:text-brand-white"
+        />
+      </div>
+      <div class="mt-auto border-t border-brand-white/10 px-4 py-3 sm:px-6">
+        <Button href={GITHUB.href} icon={GITHUB.icon} external size="sm">
+          <T k="home.openSource.repo" />
+        </Button>
+      </div>
+    </div>
+
+    <ul class="flex flex-col gap-4">
+      <li data-reveal style="--reveal-delay: 100ms">
+        <a
+          href={SITE.issuesUrl}
+          {...linkAttrs(true)}
+          class="group flex items-start gap-4 rounded-lg border border-border bg-card/80 p-5 shadow-sm backdrop-blur-sm transition-colors hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        >
+          <Icon
+            name="material-symbols:bug-report-outline-rounded"
+            class="size-6 shrink-0 text-link"
+            aria-hidden="true"
+          />
+          <span class="flex flex-1 flex-col gap-1">
+            <span class="font-semibold">
+              <T k="home.openSource.issues.title" />
+            </span>
+            <span class="text-sm text-muted-foreground">
+              <T k="home.openSource.issues.text" />
+            </span>
+          </span>
+          <Icon
+            name="material-symbols:open-in-new-rounded"
+            class="size-5 shrink-0 text-muted-foreground transition-colors group-hover:text-link"
+            aria-hidden="true"
+          />
+        </a>
+      </li>
+      <li
+        class="flex flex-1 items-start gap-4 rounded-lg border border-border bg-card/80 p-5 shadow-sm backdrop-blur-sm"
+        data-reveal
+        style="--reveal-delay: 200ms"
+      >
+        <Icon
+          name="material-symbols:license-outline-rounded"
+          class="size-6 shrink-0 text-link"
+          aria-hidden="true"
+        />
+        <span class="flex flex-col gap-1">
+          <span class="font-mono font-semibold" translate="no">
+            {SITE.license}
+          </span>
+          <span class="text-sm text-muted-foreground">
+            <T k="home.openSource.license.text" />
+          </span>
+        </span>
+      </li>
+    </ul>
+  </div>
+</Section>

@@ -1,0 +1,47 @@
+---
+/**
+ * Support - the last section: a wide teal-tinted panel - the mark of the donations, «free, and staying free», what
+ * the donations pay for and the way to the donations page.
+ */
+import { ROUTES } from '../../config/nav';
+import T from '../../i18n/T.astro';
+import Container from '../ui/Container.astro';
+import Button from '../ui/Button.astro';
+import CoffeeBadge from '../ui/CoffeeBadge.astro';
+
+const DONATE_ICON = 'material-symbols:favorite-outline-rounded';
+---
+
+<section class="pt-24 sm:pt-32">
+  <Container>
+    <div
+      class="support relative flex flex-col items-center gap-6 overflow-hidden rounded-lg border border-secondary/40 p-8 text-center shadow-sm sm:p-12 md:flex-row md:text-left"
+      data-reveal
+    >
+      <CoffeeBadge />
+      <div class="flex flex-1 flex-col gap-2">
+        <h2 class="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
+          <T k="home.support.title" />
+        </h2>
+        <p class="max-w-2xl text-pretty text-muted-foreground">
+          <T k="home.support.text" />
+        </p>
+      </div>
+      <Button href={ROUTES.donate} variant="accent" icon={DONATE_ICON}>
+        <T k="home.support.action" />
+      </Button>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .support {
+    background:
+      radial-gradient(
+        circle at 0% 50%,
+        color-mix(in oklab, var(--color-secondary) 22%, transparent),
+        transparent 60%
+      ),
+      color-mix(in oklab, var(--color-card) 85%, transparent);
+  }
+</style>

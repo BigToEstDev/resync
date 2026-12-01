@@ -44,6 +44,12 @@
   --color-border: light-dark(#e6d9c4, #1e3a4a);
   --color-ring: var(--color-brand-orange);
 
+  /* The differences - the same marks as the diff of the app (src/index.css: --diff-*) */
+  --color-diff-added: var(--color-success);
+  --color-diff-deleted: var(--color-destructive);
+  --color-diff-modified: light-dark(#b7791f, #e0a526);
+  --color-diff-conflict: light-dark(#7c3aed, #a78bfa);
+
   /* The shapes of the app (src/index.css: --radius 0.625rem, the sections 0.75rem) */
   --radius-sm: 0.375rem;
   --radius-md: 0.625rem;

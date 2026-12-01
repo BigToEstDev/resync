@@ -1,0 +1,59 @@
+---
+/**
+ * A folder of a pair in the pictures: a strip of its side on top (the source - orange, the destination - teal),
+ * the folder icon and its label - a key of the dictionaries - and its rows (the slot).
+ */
+import { Icon } from 'astro-icon/components';
+import type { MessageKey } from '../../../i18n/locales';
+import T from '../../../i18n/T.astro';
+import { FOLDER_ICON } from './diff-look';
+
+export type PaneSide = 'source' | 'destination';
+
+interface Props {
+  side: PaneSide;
+  label: MessageKey;
+  /** The name of the folder - sample data, not translated. */
+  name?: string;
+  class?: string;
+}
+
+const { side, label, name, class: className } = Astro.props;
+
+const SIDES: Record<PaneSide, { strip: string; icon: string }> = {
+  source: { strip: 'bg-primary', icon: 'bg-primary/15 text-link' },
+  destination: { strip: 'bg-secondary', icon: 'bg-secondary/20 text-accent-foreground' },
+};
+---
+
+<div
+  class:list={[
+    'relative flex flex-col overflow-hidden rounded-lg border border-border bg-card/90 shadow-md backdrop-blur-sm',
+    className,
+  ]}
+>
+  <span class:list={['h-1 w-full', SIDES[side].strip]}></span>
+  <div class="flex items-center gap-2.5 border-b border-border px-3 py-2.5">
+    <span
+      class:list={[
+        'inline-flex size-7 shrink-0 items-center justify-center rounded-md',
+        SIDES[side].icon,
+      ]}
+    >
+      <Icon name={FOLDER_ICON} class="size-4" aria-hidden="true" />
+    </span>
+    <span class="flex min-w-0 flex-col leading-tight">
+      <span class="text-[0.6875rem] font-semibold tracking-wider text-muted-foreground uppercase">
+        <T k={label} />
+      </span>
+      {name && (
+        <span class="truncate font-mono text-sm" translate="no">
+          {name}
+        </span>
+      )}
+    </span>
+  </div>
+  <div class="flex flex-col gap-1 p-2">
+    <slot />
+  </div>
+</div>

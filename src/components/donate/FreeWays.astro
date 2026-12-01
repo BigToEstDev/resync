@@ -1,0 +1,89 @@
+---
+/**
+ * Helping without money: three cards - a star on GitHub, a word about the app, an issue; the cards with a link lead
+ * out of the site (a new tab). A big faint number in the corner of each - the order does not matter, it marks them.
+ */
+import { GITHUB, ICONS } from '../../config/nav';
+import { SITE } from '../../config/site';
+import type { MessageKey } from '../../i18n/locales';
+import T from '../../i18n/T.astro';
+import Section from '../sections/Section.astro';
+import Button from '../ui/Button.astro';
+import Card from '../ui/Card.astro';
+import IconBadge from '../ui/IconBadge.astro';
+
+interface Way {
+  icon: string;
+  title: MessageKey;
+  text: MessageKey;
+  /** A link out of the site - with its label; none - the card is only a hint. */
+  action?: { href: string; label: MessageKey; icon: string };
+}
+
+const WAYS: readonly Way[] = [
+  {
+    icon: 'material-symbols:star-outline-rounded',
+    title: 'donate.free.star.title',
+    text: 'donate.free.star.text',
+    action: { href: SITE.githubAppUrl, label: 'home.openSource.repo', icon: GITHUB.icon },
+  },
+  {
+    icon: 'material-symbols:share-outline',
+    title: 'donate.free.share.title',
+    text: 'donate.free.share.text',
+  },
+  {
+    icon: 'material-symbols:bug-report-outline-rounded',
+    title: 'donate.free.issues.title',
+    text: 'donate.free.issues.text',
+    action: {
+      href: SITE.issuesUrl,
+      label: 'donate.free.issues.action',
+      icon: 'material-symbols:bug-report-outline-rounded',
+    },
+  },
+];
+---
+
+<Section eyebrow="donate.free.eyebrow" title="donate.free.title" text="donate.free.text">
+  <ul class="grid gap-5 md:grid-cols-3">
+    {WAYS.map(({ icon, title, text, action }, i) => (
+      <Card
+        as="li"
+        interactive
+        class="relative flex flex-col gap-4 overflow-hidden"
+        data-reveal
+        style={`--reveal-delay: ${i * 100}ms`}
+      >
+        <span
+          class="absolute -top-3 right-4 font-mono text-7xl font-bold text-foreground/5 select-none"
+          aria-hidden="true"
+        >
+          {i + 1}
+        </span>
+        <IconBadge icon={icon} tone="secondary" />
+        <div class="flex flex-1 flex-col gap-1">
+          <h3 class="text-lg font-semibold">
+            <T k={title} />
+          </h3>
+          <p class="text-sm text-pretty text-muted-foreground">
+            <T k={text} />
+          </p>
+        </div>
+        {action && (
+          <Button
+            href={action.href}
+            external
+            variant="tonal"
+            size="sm"
+            icon={action.icon}
+            iconEnd={ICONS.external}
+            class="self-start"
+          >
+            <T k={action.label} />
+          </Button>
+        )}
+      </Card>
+    ))}
+  </ul>
+</Section>

@@ -198,6 +198,46 @@
       "action": "Support the project"
     }
   },
+  "donate": {
+    "title": "Support {app}",
+    "text": "{app} is free: no ads, no subscriptions, no paid features — and it will stay that way. If it saves you time, support the development: it keeps the project alive and growing.",
+    "action": "Support on Boosty",
+    "payment": "Payment on Boosty — Visa, Mastercard and «Mir» cards. Only Boosty sees your card details, we never get them.",
+    "goals": {
+      "title": "Where donations go",
+      "windows": {
+        "title": "Signing for Windows",
+        "text": "A certificate, so Windows stops warning on install."
+      },
+      "macos": {
+        "title": "Signing for macOS",
+        "text": "An Apple developer account to sign and notarize the app."
+      },
+      "time": {
+        "title": "Time",
+        "text": "New features, fixes and support of the app."
+      }
+    },
+    "free": {
+      "eyebrow": "Without money",
+      "title": "You can help without money too",
+      "text": "The project grows when people know about it and use it.",
+      "star": {
+        "title": "A star on GitHub",
+        "text": "A couple of seconds — and others find the project more easily."
+      },
+      "share": {
+        "title": "Tell others",
+        "text": "Friends, colleagues, a blog or social media — so the app reaches those who need it."
+      },
+      "issues": {
+        "title": "A bug or an idea",
+        "text": "A clear issue on GitHub helps make {app} better.",
+        "action": "Open the issues"
+      }
+    },
+    "thanks": "Thank you for your support!"
+  },
   "placeholder": {
     "title": "Coming soon",
     "text": "This page is being made."

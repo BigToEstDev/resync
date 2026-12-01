@@ -1,0 +1,122 @@
+---
+/**
+ * The donation panel: on the left - the call (teal glow, the coffee mark, why, the way to Boosty - out of the site,
+ * the payment is there; how it is paid); on the right - where the donations go, as a receipt: a line per goal on
+ * a dashed rule.
+ */
+import { Icon } from 'astro-icon/components';
+import { ICONS } from '../../config/nav';
+import { SITE } from '../../config/site';
+import type { MessageKey } from '../../i18n/locales';
+import T from '../../i18n/T.astro';
+import Button from '../ui/Button.astro';
+import CoffeeBadge from '../ui/CoffeeBadge.astro';
+
+interface Goal {
+  icon: string;
+  title: MessageKey;
+  text: MessageKey;
+}
+
+const GOALS: readonly Goal[] = [
+  {
+    icon: 'simple-icons:windows',
+    title: 'donate.goals.windows.title',
+    text: 'donate.goals.windows.text',
+  },
+  {
+    icon: 'simple-icons:apple',
+    title: 'donate.goals.macos.title',
+    text: 'donate.goals.macos.text',
+  },
+  {
+    icon: 'material-symbols:schedule-outline-rounded',
+    title: 'donate.goals.time.title',
+    text: 'donate.goals.time.text',
+  },
+];
+---
+
+<div class="grid gap-6 lg:grid-cols-[1.35fr_1fr]">
+  <div
+    class="call relative flex flex-col items-start gap-6 overflow-hidden rounded-lg border border-secondary/40 p-8 shadow-sm sm:p-10"
+    data-reveal="scale"
+  >
+    <CoffeeBadge />
+    <div class="flex flex-col gap-3">
+      <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+        <T k="donate.title" />
+      </h2>
+      <p class="max-w-xl text-lg text-pretty text-muted-foreground">
+        <T k="donate.text" />
+      </p>
+    </div>
+    <Button
+      href={SITE.boostyUrl}
+      external
+      variant="accent"
+      icon="material-symbols:coffee-outline-rounded"
+      iconEnd={ICONS.external}
+      class="h-12 px-6 text-base"
+    >
+      <T k="donate.action" />
+    </Button>
+    <p class="mt-auto flex max-w-md items-start gap-2 text-sm text-muted-foreground">
+      <Icon
+        name="material-symbols:lock-outline"
+        class="mt-0.5 size-4 shrink-0"
+        aria-hidden="true"
+      />
+      <T k="donate.payment" />
+    </p>
+  </div>
+
+  <div
+    class="flex flex-col rounded-lg border border-border bg-card/80 p-6 shadow-sm backdrop-blur-sm sm:p-8"
+    data-reveal
+    style="--reveal-delay: 120ms"
+  >
+    <h3 class="flex items-center gap-2 text-lg font-semibold">
+      <Icon
+        name="material-symbols:receipt-long-outline-rounded"
+        class="size-5 text-link"
+        aria-hidden="true"
+      />
+      <T k="donate.goals.title" />
+    </h3>
+    <ul class="mt-2 flex flex-1 flex-col">
+      {GOALS.map(({ icon, title, text }) => (
+        <li class="flex flex-1 items-center gap-4 border-b border-dashed border-border py-4 last:border-b-0">
+          <span class="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-secondary/15 text-accent-foreground">
+            <Icon name={icon} class="size-5" aria-hidden="true" />
+          </span>
+          <span class="flex flex-col gap-0.5">
+            <span class="font-semibold">
+              <T k={title} />
+            </span>
+            <span class="text-sm text-pretty text-muted-foreground">
+              <T k={text} />
+            </span>
+          </span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .call {
+    background:
+      radial-gradient(
+        circle at 0% 0%,
+        color-mix(in oklab, var(--color-secondary) 28%, transparent),
+        transparent 60%
+      ),
+      radial-gradient(
+        circle at 100% 100%,
+        color-mix(in oklab, var(--color-primary) 14%, transparent),
+        transparent 55%
+      ),
+      color-mix(in oklab, var(--color-card) 85%, transparent);
+  }
+</style>

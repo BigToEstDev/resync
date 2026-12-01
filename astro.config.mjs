@@ -20,6 +20,13 @@ export default defineConfig({
         url: true,
         startsWith: 'https://github.com/',
       }),
+      // The donation page on Boosty - the payment happens there; the site only leads to it
+      PUBLIC_BOOSTY_URL: envField.string({
+        context: 'client',
+        access: 'public',
+        url: true,
+        startsWith: 'https://boosty.to/',
+      }),
       // The API of GitHub - the releases of the app (downloads, installers) at build time; not in the pages.
       GH_API_URL: envField.string({
         context: 'server',

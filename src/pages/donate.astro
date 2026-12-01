@@ -1,6 +1,39 @@
 ---
-import EmptyPage from '../components/sections/EmptyPage.astro';
-import { ROUTES } from '../config/nav';
+/**
+ * Donations: the heading of the route; the panel - the call with the way to Boosty and where the donations go; the
+ * ways to help without money; thanks at the end.
+ */
+import { Icon } from 'astro-icon/components';
+import DonatePanel from '../components/donate/DonatePanel.astro';
+import FreeWays from '../components/donate/FreeWays.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import Container from '../components/ui/Container.astro';
+import { navItem, ROUTES } from '../config/nav';
+import T from '../i18n/T.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const { label, icon } = navItem(ROUTES.donate);
 ---
 
-<EmptyPage route={ROUTES.donate} />
+<BaseLayout title={label}>
+  <Container class="flex flex-col gap-10 pt-12 sm:pt-16">
+    <PageHeader title={label} icon={icon} />
+    <DonatePanel />
+  </Container>
+
+  <FreeWays />
+
+  <Container class="pt-20 sm:pt-24">
+    <p
+      class="flex items-center justify-center gap-2 text-center text-lg font-medium text-muted-foreground"
+      data-reveal
+    >
+      <Icon
+        name="material-symbols:favorite-rounded"
+        class="size-5 shrink-0 text-primary"
+        aria-hidden="true"
+      />
+      <T k="donate.thanks" />
+    </p>
+  </Container>
+</BaseLayout>

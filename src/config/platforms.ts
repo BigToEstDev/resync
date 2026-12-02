@@ -1,7 +1,7 @@
 /**
  * The platforms of the app (resync-app README: Platforms) and the installers of each - by the extension of the file
- * of a release (the bundles of Tauri: `ReSync_1.0.0_x64-setup.exe`, `…_aarch64.dmg`, `…_amd64.AppImage`). One place
- * for the home page and the releases. Names are brands - not translated.
+ * of a release (resync-app release.yml: `resync-1.0.0-windows-x64.exe`, `…-macos-arm64.dmg`,
+ * `…-linux-amd64.AppImage`). One place for the home page and the releases. Names are brands - not translated.
  */
 export type PlatformId = 'windows' | 'macos' | 'linux';
 
@@ -13,6 +13,8 @@ export interface Platform {
   tested: boolean;
   /** The installers of this platform among the files of a release - in the order they are offered. */
   extensions: readonly string[];
+  /** The installer of the home page - one per platform; the others are on /releases. */
+  primary: string;
 }
 
 export const PLATFORMS: readonly Platform[] = [
@@ -22,6 +24,7 @@ export const PLATFORMS: readonly Platform[] = [
     icon: 'simple-icons:windows',
     tested: true,
     extensions: ['.exe', '.msi'],
+    primary: '.exe',
   },
   {
     id: 'macos',
@@ -29,17 +32,19 @@ export const PLATFORMS: readonly Platform[] = [
     icon: 'simple-icons:apple',
     tested: false,
     extensions: ['.dmg'],
+    primary: '.dmg',
   },
   {
     id: 'linux',
     name: 'Linux',
     icon: 'simple-icons:linux',
     tested: false,
-    extensions: ['.AppImage', '.deb', '.rpm'],
+    extensions: ['.AppImage', '.deb'],
+    primary: '.AppImage',
   },
 ];
 
-/** The platform of a file of a release by its extension; not an installer (`.sig`, `latest.json`) - `undefined`. */
+/** The platform of a file of a release by its extension; not an installer (`SHA256SUMS`, the licenses) - `undefined`. */
 export function platformOf(fileName: string): Platform | undefined {
   return PLATFORMS.find((platform) => platform.extensions.some((ext) => fileName.endsWith(ext)));
 }

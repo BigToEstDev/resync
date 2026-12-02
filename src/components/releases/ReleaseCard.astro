@@ -1,0 +1,136 @@
+---
+/**
+ * A release on the timeline of /releases: a dot on the rail («latest» - filled), the version, «latest» or «test»
+ * (a pre-release), the date and the way to GitHub; then its entry of the changelog - the intro and the sections.
+ * The items are marked like the rows of the differences in the app: Added - the color of an added file, Removed - of
+ * a deleted one, Changed - of a modified one. The changelog is in English on every language of the site
+ * (`lang="en"`); its HTML is made at build time from the own changelog (src/lib/releases).
+ */
+import { Icon } from 'astro-icon/components';
+import { ICONS } from '../../config/nav';
+import { formatDate } from '../../i18n/format';
+import Localized from '../../i18n/Localized.astro';
+import T from '../../i18n/T.astro';
+import type { ChangeKind, Release } from '../../lib/releases/releases';
+import Chip from '../ui/Chip.astro';
+import { linkAttrs } from '../ui/link';
+
+interface Props {
+  release: Release;
+  /** The last final release - «latest». */
+  latest: boolean;
+}
+
+const { release, latest } = Astro.props;
+
+/** The look of a section: its icon, the color of the heading and the bar of its items. */
+const KINDS: Record<ChangeKind, { icon: string; text: string; bar: string }> = {
+  Added: {
+    icon: 'material-symbols:add-rounded',
+    text: 'text-diff-added',
+    bar: 'border-diff-added',
+  },
+  Changed: {
+    icon: 'material-symbols:edit-outline-rounded',
+    text: 'text-diff-modified',
+    bar: 'border-diff-modified',
+  },
+  Deprecated: {
+    icon: 'material-symbols:schedule-outline-rounded',
+    text: 'text-muted-foreground',
+    bar: 'border-border',
+  },
+  Removed: {
+    icon: 'material-symbols:remove-rounded',
+    text: 'text-diff-deleted',
+    bar: 'border-diff-deleted',
+  },
+  Fixed: {
+    icon: 'material-symbols:build-outline-rounded',
+    text: 'text-link',
+    bar: 'border-link',
+  },
+  Security: {
+    icon: 'material-symbols:shield-lock-outline-rounded',
+    text: 'text-destructive',
+    bar: 'border-destructive',
+  },
+};
+
+/** The HTML of the changelog: code and links in the colors of the site. */
+const PROSE =
+  '[&_a]:text-link [&_a]:underline [&_a]:underline-offset-2 hover:[&_a]:no-underline [&_code]:rounded ' +
+  '[&_code]:bg-muted [&_code]:px-1 [&_code]:font-mono [&_code]:text-[0.9em]';
+---
+
+<li class="relative pl-8 sm:pl-10" data-reveal>
+  <span
+    class:list={[
+      'absolute top-2 -left-[0.5625rem] size-4 rounded-full border-2 ring-4 ring-background',
+      latest ? 'border-primary bg-primary' : 'border-border bg-background',
+    ]}
+    aria-hidden="true"
+  ></span>
+
+  <header class="flex flex-wrap items-center gap-x-3 gap-y-2">
+    <h3 class="font-mono text-2xl font-semibold tracking-tight" translate="no">
+      {release.version}
+    </h3>
+    {latest && (
+      <Chip tone="success" icon="material-symbols:check-circle-outline-rounded">
+        <T k="releases.latest" />
+      </Chip>
+    )}
+    {release.prerelease && (
+      <Chip tone="warning" icon="material-symbols:science-outline-rounded">
+        <T k="releases.test" />
+      </Chip>
+    )}
+    <span class="text-sm text-muted-foreground">
+      <Localized format={(locale) => formatDate(locale, release.publishedAt)} />
+    </span>
+    <a
+      href={release.pageUrl}
+      {...linkAttrs(true)}
+      class="ml-auto inline-flex items-center gap-1.5 rounded-md text-sm font-medium text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+    >
+      <Icon name={ICONS.github} class="size-4" aria-hidden="true" />
+      <T k="releases.github" />
+    </a>
+  </header>
+
+  <div
+    lang="en"
+    class:list={[
+      'mt-4 flex flex-col gap-5 rounded-lg border border-border bg-card/80 p-5 shadow-sm backdrop-blur-sm',
+      PROSE,
+    ]}
+  >
+    {release.notes.intro.map((paragraph) => (
+      <p class="text-pretty text-card-foreground" set:html={paragraph} />
+    ))}
+
+    {release.notes.sections.map(({ kind, items }) => (
+      <section class="flex flex-col gap-2.5">
+        <h4
+          class:list={['flex items-center gap-1.5 text-sm font-semibold', KINDS[kind].text]}
+          translate="no"
+        >
+          <Icon name={KINDS[kind].icon} class="size-4" aria-hidden="true" />
+          {kind}
+        </h4>
+        <ul class="flex flex-col gap-1.5">
+          {items.map((item) => (
+            <li
+              class:list={[
+                'border-l-2 bg-background/60 py-1.5 pr-3 pl-3 text-sm text-muted-foreground',
+                KINDS[kind].bar,
+              ]}
+              set:html={item}
+            />
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</li>

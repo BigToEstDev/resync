@@ -159,20 +159,7 @@
     "download": {
       "eyebrow": "Download",
       "title": "Get {app}",
-      "text": "For Windows, macOS and Linux. Free.",
-      "soon": "Soon",
-      "untested": "Not tested yet",
-      "sha": "SHA-256",
-      "copySha": "Copy SHA-256",
-      "noRelease": "There is no release yet — the installers will appear here with the first one.",
-      "warning": {
-        "title": "A warning on install is normal",
-        "text": "The installers are not signed yet: a signature costs money every year. The system warns once — here is how to go on.",
-        "windows": "«More info» → «Run anyway».",
-        "macos": "System Settings → Privacy & Security → «Open Anyway».",
-        "linux": "Allow the AppImage to run: Properties → «Executable», or chmod +x.",
-        "donate": "Help pay for the signature"
-      }
+      "text": "For Windows, macOS and Linux. Free."
     },
     "openSource": {
       "eyebrow": "Open source",
@@ -245,6 +232,33 @@
       "settings-sync-options": "Sync options — comparison, the mass deletion warning, deleted files",
       "settings-about": "About — free under GPL-3.0"
     }
+  },
+  "download": {
+    "soon": "Soon",
+    "untested": "Not tested yet",
+    "sha": "SHA-256",
+    "copySha": "Copy SHA-256",
+    "noRelease": "There is no release yet — the installers will appear here with the first one.",
+    "warning": {
+      "title": "A warning on install is normal",
+      "text": "The installers are not signed yet: a signature costs money every year. The system warns once — here is how to go on.",
+      "windows": "«More info» → «Run anyway».",
+      "macos": "System Settings → Privacy & Security → «Open Anyway».",
+      "linux": "Allow the AppImage to run: Properties → «Executable», or chmod +x.",
+      "donate": "Help pay for the signature"
+    },
+    "otherFormats": "Other formats and all releases"
+  },
+  "releases": {
+    "latestTitle": "The latest version",
+    "news": {
+      "title": "What's new",
+      "text": "Every published version and what changed in it. The list of changes is in English."
+    },
+    "latest": "Latest",
+    "test": "Test",
+    "github": "On GitHub",
+    "none": "There are no releases yet — the first one is on its way."
   },
   "placeholder": {
     "title": "Coming soon",

@@ -43,7 +43,7 @@ const ready = files.length > 0;
       </span>
       {!platform.tested && (
         <Chip tone="warning" class="py-0.5">
-          <T k="home.download.untested" />
+          <T k="download.untested" />
         </Chip>
       )}
     </span>
@@ -71,7 +71,7 @@ const ready = files.length > 0;
           {file.sha256 && (
             <details class="group/sha border-t border-border">
               <summary class="flex cursor-pointer list-none items-center gap-1 px-3 py-1.5 text-xs text-muted-foreground select-none hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
-                <T k="home.download.sha" />
+                <T k="download.sha" />
                 <Icon
                   name="material-symbols:expand-more-rounded"
                   class="size-4 transition-transform group-open/sha:rotate-180"
@@ -82,7 +82,7 @@ const ready = files.length > 0;
                 <code class="min-w-0 flex-1 font-mono text-[0.6875rem] break-all text-muted-foreground">
                   {file.sha256}
                 </code>
-                <CopyButton text={file.sha256} label="home.download.copySha" />
+                <CopyButton text={file.sha256} label="download.copySha" />
               </div>
             </details>
           )}
@@ -92,7 +92,7 @@ const ready = files.length > 0;
   ) : (
     <span class="mt-auto inline-flex items-center gap-2 rounded-md border border-dashed border-border px-3 py-2.5 text-sm text-muted-foreground">
       <Icon name="material-symbols:schedule-outline-rounded" class="size-5" aria-hidden="true" />
-      <T k="home.download.soon" />
+      <T k="download.soon" />
     </span>
   )}
 </li>

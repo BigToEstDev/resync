@@ -1,6 +1,59 @@
 ---
-import EmptyPage from '../components/sections/EmptyPage.astro';
-import { ROUTES } from '../config/nav';
+/**
+ * Releases: the last final release - every installer of each platform (the home page shows one), then the news - a
+ * timeline of the published releases, newest first, each with its entry of the changelog. GitHub at build time.
+ */
+import { Icon } from 'astro-icon/components';
+import DownloadBlock from '../components/download/DownloadBlock.astro';
+import ReleaseCard from '../components/releases/ReleaseCard.astro';
+import PageHeader from '../components/sections/PageHeader.astro';
+import Container from '../components/ui/Container.astro';
+import { navItem, ROUTES } from '../config/nav';
+import T from '../i18n/T.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getReleases } from '../lib/releases/releases';
+
+const { label, icon } = navItem(ROUTES.releases);
+const { all, latest } = await getReleases();
 ---
 
-<EmptyPage route={ROUTES.releases} />
+<BaseLayout title={label}>
+  <Container class="flex flex-col gap-16 pt-12 sm:pt-16">
+    <PageHeader title={label} icon={icon} />
+
+    <section class="flex flex-col gap-6" aria-labelledby="latest">
+      <h2 id="latest" class="text-2xl font-semibold tracking-tight sm:text-3xl" data-reveal>
+        <T k="releases.latestTitle" />
+      </h2>
+      <DownloadBlock release={latest} all />
+    </section>
+
+    <section class="flex flex-col gap-8" aria-labelledby="news">
+      <div class="flex flex-col gap-2" data-reveal>
+        <h2 id="news" class="text-2xl font-semibold tracking-tight sm:text-3xl">
+          <T k="releases.news.title" />
+        </h2>
+        <p class="text-muted-foreground">
+          <T k="releases.news.text" />
+        </p>
+      </div>
+
+      {all.length > 0 ? (
+        <ol class="ml-2 flex flex-col gap-12 border-l-2 border-dashed border-border">
+          {all.map((release) => (
+            <ReleaseCard release={release} latest={release === latest} />
+          ))}
+        </ol>
+      ) : (
+        <p class="inline-flex items-center gap-2 text-sm text-muted-foreground" data-reveal>
+          <Icon
+            name="material-symbols:schedule-outline-rounded"
+            class="size-5 shrink-0"
+            aria-hidden="true"
+          />
+          <T k="releases.none" />
+        </p>
+      )}
+    </section>
+  </Container>
+</BaseLayout>

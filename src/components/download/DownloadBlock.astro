@@ -1,0 +1,94 @@
+---
+/**
+ * The download block of a release - the home page (`#download`) and /releases: its version (to GitHub), date and
+ * downloads, a tile per platform, and why the system warns on install. The home page - one installer per platform
+ * (`primary` of config/platforms.ts) and the way to /releases for the others; /releases - every installer
+ * (`all`). No release yet - the tiles «soon».
+ */
+import { Icon } from 'astro-icon/components';
+import { ROUTES } from '../../config/nav';
+import { PLATFORMS, type Platform } from '../../config/platforms';
+import { formatDate, formatPlural } from '../../i18n/format';
+import Localized from '../../i18n/Localized.astro';
+import T from '../../i18n/T.astro';
+import type { Release } from '../../lib/releases/releases';
+import Chip from '../ui/Chip.astro';
+import { linkAttrs } from '../ui/link';
+import InstallWarning from './InstallWarning.astro';
+import PlatformTile from './PlatformTile.astro';
+
+interface Props {
+  release: Release | undefined;
+  /** Every installer of a platform - /releases; without - only its primary one and the link to /releases. */
+  all?: boolean;
+}
+
+const { release, all = false } = Astro.props;
+
+const filesOf = (platform: Platform) =>
+  release?.files.filter(
+    (file) => file.platform === platform.id && (all || file.type === platform.primary),
+  ) ?? [];
+---
+
+<div class="flex flex-col gap-6">
+  {release ? (
+    <div class="flex flex-wrap items-center justify-center gap-2" data-reveal>
+      <a
+        href={release.pageUrl}
+        {...linkAttrs(true)}
+        class="rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      >
+        <Chip tone="primary" icon="material-symbols:sell-outline-rounded">
+          <span translate="no">v{release.version}</span>
+        </Chip>
+      </a>
+      <Chip icon="material-symbols:calendar-today-outline-rounded">
+        <Localized format={(locale) => formatDate(locale, release.publishedAt)} />
+      </Chip>
+      <Chip icon="material-symbols:download-rounded">
+        <Localized format={(locale) => formatPlural(locale, 'home.downloads', release.downloads)} />
+      </Chip>
+    </div>
+  ) : (
+    <p
+      class="mx-auto inline-flex items-center gap-2 text-center text-sm text-muted-foreground"
+      data-reveal
+    >
+      <Icon
+        name="material-symbols:info-outline-rounded"
+        class="size-5 shrink-0"
+        aria-hidden="true"
+      />
+      <T k="download.noRelease" />
+    </p>
+  )}
+
+  <ul class="grid gap-4 md:grid-cols-3">
+    {PLATFORMS.map((platform, i) => (
+      <PlatformTile
+        platform={platform}
+        files={filesOf(platform)}
+        data-reveal
+        style={`--reveal-delay: ${i * 100}ms`}
+      />
+    ))}
+  </ul>
+
+  {release && !all && (
+    <a
+      href={ROUTES.releases}
+      class="group mx-auto inline-flex items-center gap-1 rounded-md text-sm font-medium text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      data-reveal
+    >
+      <T k="download.otherFormats" />
+      <Icon
+        name="material-symbols:arrow-forward-rounded"
+        class="size-4 transition-transform group-hover:translate-x-0.5"
+        aria-hidden="true"
+      />
+    </a>
+  )}
+
+  <InstallWarning />
+</div>

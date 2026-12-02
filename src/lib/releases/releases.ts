@@ -1,10 +1,14 @@
 /**
  * The releases of the app for the pages - built once per build from GitHub (./github.ts): every published release
- * with its installers (the files of the platforms - config/platforms.ts) and their downloads. Only installers
- * count: not the signatures nor the files of the updater.
+ * with its installers (the files of the platforms - config/platforms.ts), their downloads and its entry of
+ * `CHANGELOG.md`. Only installers count: not the checksums nor the licenses. A published release without an entry in
+ * the changelog - an exception: the build fails.
  */
 import { installerExtension, platformOf, type PlatformId } from '../../config/platforms';
-import { fetchReleases, type GithubAsset, type GithubRelease } from './github';
+import { parseChangelog, type ChangelogEntry } from './changelog';
+import { fetchChangelog, fetchReleases, type GithubAsset, type GithubRelease } from './github';
+
+export type { ChangeKind, ChangelogEntry, ChangeSection } from './changelog';
 
 const SHA256_DIGEST = /^sha256:([0-9a-f]{64})$/;
 
@@ -32,6 +36,8 @@ export interface Release {
   files: ReleaseFile[];
   /** Downloads of the installers of this release. */
   downloads: number;
+  /** Its entry of `CHANGELOG.md` - what changed. */
+  notes: ChangelogEntry;
 }
 
 export interface Releases {
@@ -58,26 +64,35 @@ function toFile(asset: GithubAsset): ReleaseFile | undefined {
   };
 }
 
-function toRelease(release: GithubRelease): Release | undefined {
+function toRelease(
+  release: GithubRelease,
+  changelog: Map<string, ChangelogEntry>,
+): Release | undefined {
   if (release.draft || !release.published_at) return undefined;
+  const version = release.tag_name.replace(/^v/, '');
+  const notes = changelog.get(version);
+  if (!notes) throw new Error(`releases: CHANGELOG.md has no ${version}`);
   const files = release.assets
     .map(toFile)
     .filter((file): file is ReleaseFile => file !== undefined);
   return {
-    version: release.tag_name.replace(/^v/, ''),
+    version,
     tag: release.tag_name,
     prerelease: release.prerelease,
     publishedAt: release.published_at,
     pageUrl: release.html_url,
     files,
     downloads: files.reduce((sum, file) => sum + file.downloads, 0),
+    notes,
   };
 }
 
 /** The releases of the app - a page takes them once and gives them to its sections. */
 export async function getReleases(): Promise<Releases> {
-  const all = (await fetchReleases())
-    .map(toRelease)
+  const [releases, changelogText] = await Promise.all([fetchReleases(), fetchChangelog()]);
+  const changelog = parseChangelog(changelogText);
+  const all = releases
+    .map((release) => toRelease(release, changelog))
     .filter((release): release is Release => release !== undefined)
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
   return {

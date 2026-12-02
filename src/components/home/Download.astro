@@ -1,27 +1,17 @@
 ---
 /**
- * Download (`#download` - the top bar and the first screen lead here): the last final release - its version, date
- * and downloads, a tile per platform with its installers (GitHub at build time); no release yet - the tiles «soon».
- * Under them - why the system warns on install and how to go on.
+ * Download (`#download` - the top bar and the first screen lead here): the last final release - one installer per
+ * platform, the others on /releases (../download/DownloadBlock.astro).
  */
-import { Icon } from 'astro-icon/components';
-import { PLATFORMS } from '../../config/platforms';
-import { formatDate, formatPlural } from '../../i18n/format';
-import Localized from '../../i18n/Localized.astro';
-import T from '../../i18n/T.astro';
 import type { Releases } from '../../lib/releases/releases';
-import InstallWarning from '../download/InstallWarning.astro';
-import PlatformTile from '../download/PlatformTile.astro';
+import DownloadBlock from '../download/DownloadBlock.astro';
 import Section from '../sections/Section.astro';
-import Chip from '../ui/Chip.astro';
-import { linkAttrs } from '../ui/link';
 
 interface Props {
   releases: Releases;
 }
 
 const { latest } = Astro.props.releases;
-const filesOf = (id: string) => latest?.files.filter((file) => file.platform === id) ?? [];
 ---
 
 <Section
@@ -30,52 +20,5 @@ const filesOf = (id: string) => latest?.files.filter((file) => file.platform ===
   title="home.download.title"
   text="home.download.text"
 >
-  <div class="flex flex-col gap-6">
-    {latest ? (
-      <div class="flex flex-wrap items-center justify-center gap-2" data-reveal>
-        <a
-          href={latest.pageUrl}
-          {...linkAttrs(true)}
-          class="rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-        >
-          <Chip tone="primary" icon="material-symbols:sell-outline-rounded">
-            <span translate="no">v{latest.version}</span>
-          </Chip>
-        </a>
-        <Chip icon="material-symbols:calendar-today-outline-rounded">
-          <Localized format={(locale) => formatDate(locale, latest.publishedAt)} />
-        </Chip>
-        <Chip icon="material-symbols:download-rounded">
-          <Localized
-            format={(locale) => formatPlural(locale, 'home.downloads', latest.downloads)}
-          />
-        </Chip>
-      </div>
-    ) : (
-      <p
-        class="mx-auto inline-flex items-center gap-2 text-center text-sm text-muted-foreground"
-        data-reveal
-      >
-        <Icon
-          name="material-symbols:info-outline-rounded"
-          class="size-5 shrink-0"
-          aria-hidden="true"
-        />
-        <T k="home.download.noRelease" />
-      </p>
-    )}
-
-    <ul class="grid gap-4 md:grid-cols-3">
-      {PLATFORMS.map((platform, i) => (
-        <PlatformTile
-          platform={platform}
-          files={filesOf(platform.id)}
-          data-reveal
-          style={`--reveal-delay: ${i * 100}ms`}
-        />
-      ))}
-    </ul>
-
-    <InstallWarning />
-  </div>
+  <DownloadBlock release={latest} />
 </Section>
